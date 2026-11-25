@@ -625,7 +625,7 @@ THEME_INIT = '<script>try{if(localStorage.getItem("theme")==="dark")document.doc
 
 
 def bg_dragon() -> str:
-    """The glyph again, large and pale behind every page, with an eye that can look around
+    """The glyph again, large and pale behind the home page (only; it distracts from reading), with an eye that can look around
     (eyes.js moves the pupil). The almond and its cut-out pupil are lifted out of the path and
     redrawn as a sclera with a separate pupil."""
     svg = (STATIC / "dragon.svg").read_text(encoding="utf-8")
@@ -686,7 +686,7 @@ def page_shell(*, title: str, description: str, body: str, url: str, kind: str =
 </head>
 <body>
 {dragon_symbol()}
-{bg_dragon()}
+{bg_dragon() if url == "/" else ""}
 <header class="site-head">
 <a class="mark" href="/" aria-label="Home">{DRAGON_USE}</a>
 <nav><a href="/essays/">essays</a></nav>
