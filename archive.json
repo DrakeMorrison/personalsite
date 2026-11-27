@@ -47,6 +47,13 @@
     "local": "/archive/scottaaronson.blog/0bed3fd3c966870cbe1dcf5300845af0d35147b7.html",
     "fetched": "2026-09-06"
   },
+  "https://sffbookreview.wordpress.com/buchpreise-und-awards/sff-awards-and-reading-lists/npr-top-100-science-fiction-and-fantasy-books/": {
+    "status": "ok",
+    "checked": "2026-11-27",
+    "error": "blocked by a bot check",
+    "archived": "https://web.archive.org/web/20261127231454/https://sffbookreview.wordpress.com/buchpreise-und-awards/sff-awards-and-reading-lists/npr-top-100-science-fiction-and-fantasy-books/",
+    "timestamp": "20261127231454"
+  },
   "https://www.lesswrong.com/posts/34XxbRFe54FycoCDw/the-bottom-line": {
     "status": "ok",
     "checked": "2026-09-07",
@@ -54,6 +61,22 @@
     "fetched": "2026-09-07",
     "archived": "https://web.archive.org/web/20260804101443/https://www.lesswrong.com/posts/34XxbRFe54FycoCDw/the-bottom-line",
     "timestamp": "20260804101443"
+  },
+  "https://www.lesswrong.com/posts/64FdKLwmea8MCLWkE/the-neglected-virtue-of-scholarship": {
+    "status": "ok",
+    "checked": "2026-11-27",
+    "local": "/archive/www.lesswrong.com/8f7dd591d1ed27244a0545626f16be9eb10fe45a.html",
+    "fetched": "2026-11-27",
+    "archived": "https://web.archive.org/web/20261015102829/https://www.lesswrong.com/posts/64FdKLwmea8MCLWkE/the-neglected-virtue-of-scholarship",
+    "timestamp": "20261015102829"
+  },
+  "https://www.lesswrong.com/posts/ECRc2Hzi7iFYXsiqo/what-book-to-read-next": {
+    "status": "ok",
+    "checked": "2026-11-27",
+    "local": "/archive/www.lesswrong.com/7f0bc2173f3354a84daa2fcea297b195160f48d2.html",
+    "fetched": "2026-11-27",
+    "archived": "https://web.archive.org/web/20261127231635/https://www.lesswrong.com/posts/ECRc2Hzi7iFYXsiqo/what-book-to-read-next",
+    "timestamp": "20261127231635"
   },
   "https://www.lesswrong.com/posts/ECTPvhQv8BBbZcpvZ/plans-are-not-promises": {
     "archived": "https://web.archive.org/web/20260523170541/https://www.lesswrong.com/posts/ECTPvhQv8BBbZcpvZ/plans-are-not-promises",
@@ -92,6 +115,14 @@
     "checked": "2026-09-06",
     "local": "/archive/www.lesswrong.com/b67ccac1f2c39640017eb43458a89e572bfcd11a.html",
     "fetched": "2026-09-06"
+  },
+  "https://www.lesswrong.com/posts/QfDFKAN5aGgXBf66w/time-enough-for-sacredness": {
+    "status": "ok",
+    "checked": "2026-11-27",
+    "local": "/archive/www.lesswrong.com/aa9dc3b8e3587588fdec15a3669b34090bf771ae.html",
+    "fetched": "2026-11-27",
+    "archived": "https://web.archive.org/web/20261127231800/https://www.lesswrong.com/posts/QfDFKAN5aGgXBf66w/time-enough-for-sacredness",
+    "timestamp": "20261127231800"
   },
   "https://www.lesswrong.com/posts/SARCiTFJfXJJhpej7/carpathia-day": {
     "archived": "https://web.archive.org/web/20260416060129/https://www.lesswrong.com/posts/SARCiTFJfXJJhpej7/carpathia-day",
