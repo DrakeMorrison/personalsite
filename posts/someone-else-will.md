@@ -3,7 +3,7 @@ title: "Against \"If I Don't, Someone Else Will\""
 date: 2026-11-25
 description: "People justify joining a frontier AI lab with \"if I don't, someone else will.\" But people are not fungible, it computes the wrong counterfactual, and \"better me than someone worse\" only holds if you can show costly signals and binding red lines."
 lw_id: ZR2XMCAQoYwDtBDgN
-draft: false
+draft: true
 ---
 (written quickly for inkhaven)
 
