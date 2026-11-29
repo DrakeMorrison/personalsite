@@ -18,10 +18,10 @@ Why? Well, I feel I am in debt. I love reading, and have read much. The most imp
 
 All the major decisions of my life have been heavily influenced by things I have read. I would be a drastically different person without it, and not for the better. Where I live, the friends I’ve chosen, the occupations I’ve taken in my life. All of them influenced by words I read, thoughts from other minds reaching out across time to share their wisdom.
 
-I have received much from this craft of writing, and those who practice it. I want to give back, in at least some meager way. To honor the great gift I received from those who wrote before me. To pass on what little knowledge and insight my perspective has gained me.
+I have been given much from this craft of writing, and those who practice it. I want to give back, in at least some meager way. To honor the great gift I received from those who wrote before me. To pass on what little knowledge and insight my perspective has gained me.
 
-Upon receiving a legacy of such great magnitude, I feel I must do my very best to add to it. It would be a travesty to do anything less.
+Having received a legacy of such great magnitude, I feel I must do my very best to add to it. It would be a travesty to do anything less.
 
 So I labor. I struggle and toil and grunt and curse and suffer some small agony squeezing and breaking down the shapes in my mind into the fragmented words you’re reading.
 
-It won’t ever be enough, but perhaps my words can open a window and share some of the meaning of my mind, and illuminate a little corner of the world as I see it.
+It won’t ever be enough, but perhaps my words can open a window to share some of the meaning of my mind, and illuminate a little corner of the world as I see it.
