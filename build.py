@@ -13,6 +13,7 @@ import datetime as dt
 import hashlib
 import html
 import json
+import math
 import re
 import shutil
 import subprocess
@@ -39,7 +40,6 @@ SRC_ASSETS = ROOT / "src-assets"
 ARCHIVE_FILE = ROOT / "archive.json"
 MAX_IMAGE_WIDTH = 1400
 WPM = 250
-ESSAYS_PER_PAGE = 15  # home page list; essays.js pages through the rest
 EXTERNAL_NEW_TAB = False
 LATIN_RANGE = ("U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,"
                "U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD")
@@ -610,12 +610,6 @@ def dragon_symbol() -> str:
     return _dragon
 
 
-# the glyph's eye: an almond (ink) with a round pupil cut out of it
-EYE_ALMOND = ("M22.9 15.2Q22.2 15.2 21.6 14.7Q21.1 14.2 21.1 13.5Q21.1 12 23.1 12H26.1"
-              "Q25.9 13.1 24.9 14.2Q23.9 15.2 22.9 15.2Z")
-EYE_PUPIL = "M23 14.2Q23.7 14.2 23.7 13.5Q23.7 12.8 23 12.8Q22.2 12.8 22.2 13.5Q22.2 14.2 23 14.2Z"
-
-
 def min_js(path: Path) -> str:
     js = re.sub(r"/\*.*?\*/", "", path.read_text(encoding="utf-8"), flags=re.S)
     return "\n".join(line.strip() for line in js.splitlines() if line.strip())
@@ -624,27 +618,111 @@ def min_js(path: Path) -> str:
 # runs before first paint so a dark-theme visitor never sees a light flash
 THEME_INIT = '<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>'
 
+# ----------------------------------------------------------------------------- the worldline
 
-def bg_dragon() -> str:
-    """The glyph again, large and pale behind the home page (only; it distracts from reading), with an eye that can look around
-    (eyes.js moves the pupil). The almond and its cut-out pupil are lifted out of the path and
-    redrawn as a sclera with a separate pupil."""
-    svg = (STATIC / "dragon.svg").read_text(encoding="utf-8")
-    d = ET.fromstring(svg).find("{http://www.w3.org/2000/svg}path").get("d")
-    if EYE_ALMOND not in d or EYE_PUPIL not in d:
-        warn("dragon.svg eye subpaths not found; background dragon skipped")
-        return ""
-    d = d.replace(EYE_ALMOND, "").replace(EYE_PUPIL, "")
-    eyes = "\n".join(min_js(STATIC / f) for f in ("eyes.js", "fire.js"))
-    return f"""<div class="bg-dragon" aria-hidden="true"><svg viewBox="0 0 64 64">
-<linearGradient id="dragon-shift" gradientUnits="userSpaceOnUse" x1="52" y1="54" x2="12" y2="10">
-<stop class="red" offset="0.15"/><stop class="blue" offset="0.85"/></linearGradient>
-<path class="body" d="{d}"/>
-<clipPath id="dragon-eye-clip"><path d="{EYE_ALMOND}"/></clipPath>
-<path id="dragon-eye" class="sclera" d="{EYE_ALMOND}"/>
-<circle id="dragon-pupil" class="pupil" cx="23.4" cy="13.6" r="0.78" clip-path="url(#dragon-eye-clip)"/>
-</svg></div>
-<script>{eyes}</script>"""
+# On the home page every essay is an event on a worldline drawn as the constellation Draco, and
+# carries its age as a colour: blue for the newest (arriving), red for the oldest (receding).
+# static/home.js lays the diagram out; the tints are worked out here as well so
+# the list and the essay pages have them without scripts. Keep this in step with CHAIN, GAPS and
+# RAMP in home.js.
+DRACO_DROP = [9, 12, 6, 10, 5, 8, 7, 11, 4, 3, 2, 1, 13]  # which stay unlit with fewer essays
+ESSAYS_PER_PAGE = 14  # one star each; home.js (PER) pages through the rest
+AXIS_BREAK = 2.3  # display length of an elided stretch of the time axis, in day-units
+RAMP = {"light": [(27, 63, 214), (112, 48, 160), (196, 18, 47)],
+        "dark": [(122, 162, 255), (182, 146, 246), (255, 104, 124)]}
+world: dict[str, dict] = {}  # slug -> {"f", "light", "dark"}; f is age, 0 newest to 1 oldest
+
+
+def tint(f: float, theme: str) -> str:
+    ramp = RAMP[theme]
+    f = min(1.0, max(0.0, f))
+    a, b, t = (ramp[0], ramp[1], f * 2) if f < 0.5 else (ramp[1], ramp[2], f * 2 - 1)
+    return "rgb(" + ",".join(str(round(a[k] + (b[k] - a[k]) * t)) for k in range(3)) + ")"
+
+
+def worldline(posts: list[Doc]) -> None:
+    """Fill `world` for posts (newest first)."""
+    n = len(posts)
+    # the broken time axis: days within a burst count as days, longer silences are elided
+    gaps = [(posts[i - 1].date - posts[i].date).days for i in range(1, n)]
+    big = sorted((g for g in gaps if g >= 21), reverse=True)[:4]
+    quota = {g: big.count(g) for g in big}
+    units = []
+    for g in gaps:
+        if g <= 3:
+            units.append(0.5 if g <= 0 else g)
+        elif quota.get(g, 0) > 0:
+            quota[g] -= 1
+            units.append(AXIS_BREAK)
+        else:
+            units.append(1.5)
+    total = sum(units) or 1
+    at = 0.0
+    for i, p in enumerate(posts):
+        if i:
+            at += units[i - 1]
+        f = at / total
+        world[p.slug] = {"f": round(f, 4), "light": tint(f, "light"), "dark": tint(f, "dark")}
+
+
+# J2000 positions of DRACO's stars (RA hours, Dec degrees), for the sideways bend of the line
+DRACO_POS = [(17.943, 51.49), (17.507, 52.30), (17.537, 55.18), (17.892, 56.87), (19.209, 67.66), (19.803, 70.27),
+             (18.351, 72.73), (17.146, 65.71), (16.400, 61.51), (16.031, 58.57), (15.416, 58.97), (14.073, 64.38),
+             (12.558, 69.79), (11.523, 69.33)]
+strips: dict[str, dict] = {}  # slug -> what static/strip.js draws in that essay's margin
+
+
+def draco_offsets() -> list[float]:
+    """Each star's distance from the chord joining head to tail tip, in a polar projection."""
+    pts = [((90 - dec) * math.cos(math.radians(ra * 15)), (90 - dec) * math.sin(math.radians(ra * 15)))
+           for ra, dec in DRACO_POS]
+    (ax, ay), (bx, by) = pts[0], pts[-1]
+    length = math.hypot(bx - ax, by - ay)
+    ux, uy = (bx - ax) / length, (by - ay) / length
+    return [round((x - ax) * uy - (y - ay) * ux, 3) for x, y in pts]
+
+
+def build_strips(posts: list[Doc]) -> None:
+    """The margin worldline of each essay page: the page of the list it is on (ESSAYS_PER_PAGE
+    essays, one dragon), as stars at T (time below "now", in day-units of the broken axis, as in
+    home.js) and lat (sideways offset), with their tints."""
+    lat = draco_offsets()
+    for start in range(0, len(posts), ESSAYS_PER_PAGE):
+        chunk = posts[start:start + ESSAYS_PER_PAGE]
+        dropped = set(DRACO_DROP[:14 - len(chunk)])
+        kept = [k for k in range(14) if k not in dropped]
+        gaps = [(chunk[i - 1].date - chunk[i].date).days for i in range(1, len(chunk))]
+        big = sorted((g for g in gaps if g >= 21), reverse=True)[:4]
+        at, times = 1.0, [1.0]
+        for g in gaps:
+            if g <= 3:
+                at += 0.5 if g <= 0 else g
+            elif g in big:
+                big.remove(g)
+                at += AXIS_BREAK
+            else:
+                at += 1.5
+            times.append(at)
+        nodes = []
+        for k in range(kept[-1] + 1):
+            if k in kept:
+                i = kept.index(k)
+                w = world[chunk[i].slug]
+                nodes.append({"T": round(times[i], 3), "lat": lat[k], "ei": i, "tl": w["light"], "td": w["dark"]})
+            else:  # an unlit star still bends the line
+                lo = max(j for j in kept if j < k)
+                hi = min(j for j in kept if j > k)
+                t = times[kept.index(lo)] + (times[kept.index(hi)] - times[kept.index(lo)]) * (k - lo) / (hi - lo)
+                nodes.append({"T": round(t, 3), "lat": lat[k], "ei": -1})
+        ess = [{"url": p.url, "title": plain(p.title_html), "date": p.date.strftime("%-d %b %Y"),
+                "day": p.date.strftime("%-d %b")} for p in chunk]
+        for i, p in enumerate(chunk):
+            strips[p.slug] = {"cur": i, "ess": ess, "nodes": nodes}
+
+
+def tint_style(doc: Doc) -> str:
+    w = world.get(doc.slug)
+    return f' style="--tl:{w["light"]};--td:{w["dark"]}"' if w else ""
 
 
 def esc(s: str) -> str:
@@ -662,10 +740,28 @@ def font_preloads(*names: str) -> str:
     )
 
 
+THEME_BUTTON = ('<button id="theme" class="theme-btn" type="button"><span class="sw" aria-hidden="true"></span>'
+                '<span class="lbl">Blueshift</span></button>')
+
+
 def page_shell(*, title: str, description: str, body: str, url: str, kind: str = "page",
-               extra_head: str = "", fonts: tuple[str, ...] = ("Regular",)) -> str:
+               extra_head: str = "", fonts: tuple[str, ...] = ("Regular",), scripts: str = "") -> str:
     full_title = title if url == "/" else f"{title} · {SITE_NAME}"
     abs_url = SITE_URL + url
+    home = url == "/"
+    # the home page has no header: its column starts with the name, and the switch sits top right
+    head = THEME_BUTTON if home else f"""<header class="site-head">
+<a class="mark" href="/" aria-label="Home">{DRAGON_USE}</a>
+{THEME_BUTTON}
+</header>"""
+    # the home page is one screen with nothing below the diagram; its links cover the footer's
+    foot = "" if home else f"""<footer class="site-foot">
+<span>{esc(AUTHOR)}</span>
+<a href="/feed.xml">feed</a>
+<a href="https://github.com/{REPO}">source</a>
+</footer>"""
+    # text shifts colour while it scrolls (doppler.js) on the pages meant for reading
+    behaviour = min_js(STATIC / "theme.js") + ("" if home else "\n" + min_js(STATIC / "doppler.js"))
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -675,7 +771,9 @@ def page_shell(*, title: str, description: str, body: str, url: str, kind: str =
 <meta name="description" content="{esc(description)}">
 <meta name="author" content="{esc(AUTHOR)}">
 <link rel="canonical" href="{abs_url}">
-<link rel="icon" href="/favicon.ico">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/atom+xml" title="{esc(SITE_NAME)}" href="/feed.xml">
 <meta property="og:site_name" content="{esc(SITE_NAME)}">
 <meta property="og:type" content="{'article' if kind == 'post' else 'website'}">
@@ -687,50 +785,75 @@ def page_shell(*, title: str, description: str, body: str, url: str, kind: str =
 {extra_head}{font_preloads(*fonts)}
 <style>{site_css()}</style>
 </head>
-<body>
+<body{' class="home-page"' if home else ''}>
 {dragon_symbol()}
-{bg_dragon() if url == "/" else ""}
-<header class="site-head">
-<a class="mark" href="/" aria-label="Home">{DRAGON_USE}</a>
-<nav><a href="/#essays">essays</a></nav>
-</header>
-<main>
+{head}
+<main{' id="home"' if home else ''}>
 {body}
 </main>
-<footer class="site-foot">
-<span>{esc(AUTHOR)}</span>
-<a href="/feed.xml">feed</a>
-<a href="https://github.com/{REPO}">source</a>
-</footer>
+
+{foot}
 <script>{site_js()}</script>
-</body>
+<script>{behaviour}</script>
+{scripts}</body>
 </html>
 """
 
 
+STRIP_MARKUP = ('<canvas id="strip" aria-hidden="true"></canvas>'
+                '<nav id="stripnav" aria-label="Essays along the worldline"></nav>'
+                '<div id="striptip" aria-hidden="true"></div>\n')
+
+
+neighbours: dict[str, tuple[Doc | None, Doc | None]] = {}  # slug -> (newer, older)
+
+
+def neighbour_links(doc: Doc) -> str:
+    """Foot of an essay: the essays on either side of it in the list, each in its own age tint."""
+    newer, older = neighbours.get(doc.slug, (None, None))
+    if not (newer or older):
+        return ""
+
+    def link(d: Doc | None, cls: str, label: str) -> str:
+        if d is None:
+            return ""
+        return (f'<a class="{cls}" href="{d.url}"{tint_style(d)}{preview_html(d.url)}>'
+                f'<small>{label}</small>{d.title_html}</a>')
+
+    return (f'<nav class="pn" aria-label="Neighbouring essays">'
+            f'{link(newer, "newer", "&larr; Newer")}{link(older, "older", "Older &rarr;")}</nav>')
+
+
 def render_post(doc: Doc) -> str:
     sep = '<span class="sep">·</span>'
-    meta = [f'Published <time datetime="{doc.date.isoformat()}">{fmt_date(doc.date)}</time>']
-    if doc.updated and doc.updated != doc.date:
-        meta.append(f'updated <time datetime="{doc.updated.isoformat()}">{fmt_date(doc.updated)}</time>')
+    # one date: the latest revision if there is one (the history link has the rest)
+    if doc.updated and doc.updated > doc.date:
+        meta = [f'Updated <time datetime="{doc.updated.isoformat()}">{fmt_date(doc.updated)}</time>']
+    else:
+        meta = [f'Published <time datetime="{doc.date.isoformat()}">{fmt_date(doc.date)}</time>']
     meta.append(f"{doc.minutes} min read")
     meta.append(f'<a href="https://github.com/{REPO}/commits/main/posts/{doc.slug}.md">history</a>')
     if doc.canonical:
         label = "on LessWrong" if "lesswrong.com" in doc.canonical else "original"
         meta.append(f'<a href="{esc(doc.canonical)}"{preview_html(doc.canonical)}>{label}</a>')
-    body = f"""<article>
+    body = f"""{STRIP_MARKUP if doc.slug in strips else ""}<article{tint_style(doc)}>
 <header class="post-head">
 <h1>{doc.title_html}</h1>
 <p class="post-meta">{sep.join(f'<span class="mi">{m}</span>' for m in meta)}</p>
 </header>
 {doc.body_html}
+{neighbour_links(doc)}
 </article>"""
     extra = (f'<meta property="article:published_time" content="{doc.date.isoformat()}">'
              + (f'<meta property="article:modified_time" content="{doc.updated.isoformat()}">' if doc.updated else "")
              + math_head(doc))
     fonts = ("Regular", "SemiBold", "Italic") + (("InitialsF1", "InitialsF2") if doc.has_dropcap else ())
+    scripts = ""
+    if doc.slug in strips:
+        data = json.dumps(strips[doc.slug], ensure_ascii=False).replace("</", "<\\/")
+        scripts = f'<script>window.STRIP={data};</script>\n<script>{min_js(STATIC / "strip.js")}</script>\n'
     return page_shell(title=plain(doc.title_html), description=plain(smarten(doc.description)), body=body,
-                      url=doc.url, kind="post", extra_head=extra, fonts=fonts)
+                      url=doc.url, kind="post", extra_head=extra, fonts=fonts, scripts=scripts)
 
 
 def render_page(doc: Doc) -> str:
@@ -753,44 +876,53 @@ def render_home(doc: Doc, posts: list[Doc]) -> str:
             info = encode_image(src.relative_to(SRC_ASSETS).as_posix(), max_width=320)
             if info:
                 photo = (f'<picture><source type="image/avif" srcset="{info["avif"]}">'
-                         f'<img src="{info["webp"]}" width="{info["w"]}" height="{info["h"]}" '
+                         f'<img src="{info["webp"]}" width="72" height="72" '
                          f'alt="{esc(str(doc.meta.get("photo_alt", AUTHOR)))}" fetchpriority="high"></picture>')
         else:
             warn(f"home photo not found under src-assets: {rel}")
-    links = "".join(f'<li><a href="{esc(l["href"])}"{preview_html(str(l["href"]))}>{esc(l["text"])}</a></li>'
+    links = "".join(f'<a href="{esc(str(l["href"]))}"{preview_html(str(l["href"]))}>{esc(str(l["text"]))}</a>'
                     for l in doc.meta.get("links", []))
     intro = smarten(str(doc.meta.get("intro", "")))
     about = f'<div class="about">{doc.body_html}</div>' if doc.body_html.strip() else ""
-    body = f"""<section class="home">
-{photo}
-<h1 class="name">{doc.title_html}</h1>
-<p class="intro">{intro}</p>
-{about}
-<nav aria-label="Links"><ul>{links}</ul></nav>
-</section>
-{render_essay_list(posts)}"""
-    return page_shell(title=plain(doc.title_html), description=plain(smarten(doc.description)), body=body, url="/",
-                      fonts=("Regular", "Italic", "SemiBold"))
-
-
-def render_essay_list(posts: list[Doc]) -> str:
-    """Every essay, newest first, in the page itself. essays.js shows ESSAYS_PER_PAGE at a
-    time and keeps the page number in the URL (/?page=2); without scripts the whole list shows."""
-    items = "".join(
-        f'<li><a href="{p.url}"{preview_html(p.url)}>{p.title_html}</a>'
-        f'<time datetime="{p.date.isoformat()}">{fmt_date(p.date, short=True)}</time></li>'
+    # the list is complete, plain HTML; home.js draws the diagram behind it, ties rows to events,
+    # and shows one page (one dragon's worth) at a time
+    rows = "".join(
+        f'<li><a href="{p.url}"{tint_style(p)}><span class="mk" aria-hidden="true"></span>'
+        f'<span class="t">{p.title_html}</span>'
+        f'<time datetime="{p.date.isoformat()}">{p.date.strftime("%-d %b %Y")}</time></a></li>'
         for p in posts
     )
-    return f"""<section class="home-essays" id="essays">
-<h2>Essays</h2>
-<ol class="essays" reversed data-per-page="{ESSAYS_PER_PAGE}">{items}</ol>
+    body = f"""<canvas id="plate" aria-hidden="true"></canvas>
+<canvas id="line" aria-hidden="true"></canvas>
+<div id="col">
+<header id="who">
+{photo}
+<div>
+<h1>{doc.title_html}</h1>
+<p class="bio">{intro}</p>
+</div>
+</header>
+{about}
+<nav id="links" aria-label="Links">{links}</nav>
+<section id="essays" aria-labelledby="essays-h">
+<h2 id="essays-h">Essays</h2>
+<ol id="list" reversed>{rows}</ol>
 <nav class="pager" aria-label="Essay pages" hidden>
 <button type="button" class="prev">&larr; Newer</button>
 <span class="where" aria-live="polite"></span>
 <button type="button" class="next">Older &rarr;</button>
 </nav>
-<script>{min_js(STATIC / "essays.js")}</script>
-</section>"""
+</section>
+</div>
+<div id="events" aria-hidden="true"></div>
+<div id="tip" aria-hidden="true"></div>"""
+    data = json.dumps([{"slug": p.slug, "title": plain(p.title_html), "date": p.date.isoformat(), "url": p.url,
+                        "f": world[p.slug]["f"]}
+                       for p in posts], ensure_ascii=False).replace("</", "<\\/")
+    scripts = (f"<script>window.ESSAYS={data};</script>\n"
+               f'<script>{min_js(STATIC / "home.js")}</script>\n')
+    return page_shell(title=plain(doc.title_html), description=plain(smarten(doc.description)), body=body, url="/",
+                      fonts=("Regular", "Italic", "SemiBold"), scripts=scripts)
 
 
 def render_essays_redirect() -> str:
@@ -893,7 +1025,7 @@ def write(path: Path, content: str | bytes) -> None:
 
 def copy_static() -> None:
     for src in STATIC.rglob("*"):
-        if src.is_dir() or src.name in ("style.css", "katex.css", "popup.js", "eyes.js", "fire.js", "essays.js", "dragon.svg", "README.md"):
+        if src.is_dir() or src.name in ("style.css", "katex.css", "popup.js", "theme.js", "home.js", "strip.js", "doppler.js", "dragon.svg", "README.md"):
             continue
         dest = OUT / src.relative_to(STATIC)
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -943,11 +1075,15 @@ def build(include_drafts: bool, proof: bool, do_check: bool) -> None:
     OUT.mkdir(exist_ok=True)
     posts, pages = collect(include_drafts)
     docs_by_url.update({d.url: d for d in posts + pages})
+    worldline(posts)
+    for i, p in enumerate(posts):  # newest first
+        neighbours[p.slug] = (posts[i - 1] if i else None, posts[i + 1] if i + 1 < len(posts) else None)
     for d in posts + pages:
         d.title_html = smarten(d.title)
         md, d.math = extract_math(d.body_md)
         d.body_html = render_markdown(md)
         postprocess(d)
+    build_strips(posts)  # needs the titles rendered above
     render_all_math(posts + pages)
     for d in posts + pages:
         insert_math(d)

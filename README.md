@@ -9,7 +9,7 @@ is a small inline one for link previews.
 | Path | What |
 | --- | --- |
 | `posts/<slug>.md` | Essays. The filename is the URL: `/essays/<slug>/`. |
-| `pages/<slug>.md` | Standalone pages: `/<slug>/`. `pages/index.md` is the home page: bio, links, then the list of every essay, paged by `static/essays.js` (`ESSAYS_PER_PAGE` in `build.py`). `/essays/` redirects there. |
+| `pages/<slug>.md` | Standalone pages: `/<slug>/`. `pages/index.md` is the home page: bio, links, and the list of every essay beside the diagram. `/essays/` redirects there. |
 | `src-assets/<slug>/` | Image originals. Referenced from markdown as `/assets/<slug>/name.png`. |
 | `static/` | Copied into `docs/` as-is (fonts, favicon, CNAME). `style.css`, `popup.js`, and `dragon.svg` are inlined. |
 | `static/archive/<host>/<sha1>.html` | Local copies of every external link, served at `/archive/…`. Committed. |
@@ -95,9 +95,25 @@ every page and does nothing on touch devices.
 The palette is a Doppler shift. The light theme is the redshift: cold white page, near-black
 ink, crimson links (`--fire`). The dark theme is the blueshift: night-sky page, blue links.
 In both, a link shifts to the other side's colour (`--shift`) as the pointer reaches it.
-Clicking empty background on the home page makes the dragon breathe fire, which starts in the
-current theme's colour, shifts through violet as it spreads, and leaves the other theme
-behind it. The background dragon (home page only) is tinted pale red to pale blue, with the
-blue end turning to face the pointer. Body text is EB Garamond; initials are EB Garamond Initials
+
+The home page is a plain column (photo, name, links, every essay) over a hand-inked spacetime
+diagram drawn by `static/home.js`: time runs up the page, "now" is the apex of the past light
+cone, and each essay is an event on a worldline laid out as the constellation Draco, with the
+dragon outlined over its stars and a small key showing Draco as it lies in the sky. An essay's
+age is its colour, blue when new and red when old, on its list row, its star, and its own page
+(`worldline()` in `build.py` computes the tints and star letters; it must stay in step with
+`home.js`). Long silences are cut out of the time axis and marked as breaks on the date scale. The list is plain
+HTML and works without scripts. Draco's figure has fourteen stars, so the list shows fourteen
+essays at a time (`ESSAYS_PER_PAGE`); older pages are reached with the pager under the list,
+and each page is its own dragon (`/?page=2`).
+
+Essay pages carry the same worldline, small, in the left margin (`static/strip.js`), with that
+essay's star ringed and the others as links; it is hidden on screens too narrow to have a
+margin. Each essay ends with links to the newer and older essays beside it. Opening an essay
+slides the constellation from the diagram into that margin (a cross-document view transition
+of about a third of a second; `#line` and `#strip` share a `view-transition-name`). While a page scrolls, its text is Doppler-shifted
+(`static/doppler.js`): blue where words are arriving, red where they are leaving, plain ink at
+rest. The theme switch (`static/theme.js`, the button at top right) reveals the other theme in
+a 45-degree diamond opening from the dragon, in under a second. Body text is EB Garamond; initials are EB Garamond Initials
 (letter in ink, embellishment in fire). The dragon mark is the Noto Emoji dragon.
 Every external link carries a small superscript `a` pointing at its archived copy under `/archive/`.
