@@ -39,6 +39,7 @@ SRC_ASSETS = ROOT / "src-assets"
 ARCHIVE_FILE = ROOT / "archive.json"
 MAX_IMAGE_WIDTH = 1400
 WPM = 250
+ESSAYS_PER_PAGE = 15  # home page list; essays.js pages through the rest
 EXTERNAL_NEW_TAB = False
 LATIN_RANGE = ("U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,"
                "U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD")
@@ -342,7 +343,7 @@ def snapshot_title(local: str) -> str:
 
 
 docs_by_url: dict[str, "Doc"] = {}
-generated_titles = {"/essays/": "Essays"}  # pages built without a Doc, by url
+generated_titles: dict[str, str] = {}  # pages built without a Doc, by url
 
 
 def preview_attrs(href: str) -> dict[str, str]:
@@ -636,6 +637,8 @@ def bg_dragon() -> str:
     d = d.replace(EYE_ALMOND, "").replace(EYE_PUPIL, "")
     eyes = "\n".join(min_js(STATIC / f) for f in ("eyes.js", "fire.js"))
     return f"""<div class="bg-dragon" aria-hidden="true"><svg viewBox="0 0 64 64">
+<linearGradient id="dragon-shift" gradientUnits="userSpaceOnUse" x1="52" y1="54" x2="12" y2="10">
+<stop class="red" offset="0.15"/><stop class="blue" offset="0.85"/></linearGradient>
 <path class="body" d="{d}"/>
 <clipPath id="dragon-eye-clip"><path d="{EYE_ALMOND}"/></clipPath>
 <path id="dragon-eye" class="sclera" d="{EYE_ALMOND}"/>
@@ -689,7 +692,7 @@ def page_shell(*, title: str, description: str, body: str, url: str, kind: str =
 {bg_dragon() if url == "/" else ""}
 <header class="site-head">
 <a class="mark" href="/" aria-label="Home">{DRAGON_USE}</a>
-<nav><a href="/essays/">essays</a></nav>
+<nav><a href="/#essays">essays</a></nav>
 </header>
 <main>
 {body}
@@ -740,7 +743,7 @@ def render_page(doc: Doc) -> str:
                       url=doc.url, extra_head=math_head(doc), fonts=fonts)
 
 
-def render_home(doc: Doc) -> str:
+def render_home(doc: Doc, posts: list[Doc]) -> str:
     photo = ""
     if doc.meta.get("photo"):
         rel = str(doc.meta["photo"]).removeprefix("/assets/")
@@ -757,38 +760,62 @@ def render_home(doc: Doc) -> str:
     links = "".join(f'<li><a href="{esc(l["href"])}"{preview_html(str(l["href"]))}>{esc(l["text"])}</a></li>'
                     for l in doc.meta.get("links", []))
     intro = smarten(str(doc.meta.get("intro", "")))
+    about = f'<div class="about">{doc.body_html}</div>' if doc.body_html.strip() else ""
     body = f"""<section class="home">
 {photo}
 <h1 class="name">{doc.title_html}</h1>
 <p class="intro">{intro}</p>
-<nav><ul>{links}</ul></nav>
+{about}
+<nav aria-label="Links"><ul>{links}</ul></nav>
 </section>
-<section class="home-body">
-{doc.body_html}
-</section>"""
+{render_essay_list(posts)}"""
     return page_shell(title=plain(doc.title_html), description=plain(smarten(doc.description)), body=body, url="/",
-                      fonts=("Regular", "Italic"))
+                      fonts=("Regular", "Italic", "SemiBold"))
 
 
-def render_index(posts: list[Doc]) -> str:
+def render_essay_list(posts: list[Doc]) -> str:
+    """Every essay, newest first, in the page itself. essays.js shows ESSAYS_PER_PAGE at a
+    time and keeps the page number in the URL (/?page=2); without scripts the whole list shows."""
     items = "".join(
         f'<li><a href="{p.url}"{preview_html(p.url)}>{p.title_html}</a>'
         f'<time datetime="{p.date.isoformat()}">{fmt_date(p.date, short=True)}</time></li>'
         for p in posts
     )
-    body = f"""<section class="essays-index">
-<h1>Essays</h1>
-<ol class="essays" reversed>{items}</ol>
+    return f"""<section class="home-essays" id="essays">
+<h2>Essays</h2>
+<ol class="essays" reversed data-per-page="{ESSAYS_PER_PAGE}">{items}</ol>
+<nav class="pager" aria-label="Essay pages" hidden>
+<button type="button" class="prev">&larr; Newer</button>
+<span class="where" aria-live="polite"></span>
+<button type="button" class="next">Older &rarr;</button>
+</nav>
+<script>{min_js(STATIC / "essays.js")}</script>
 </section>"""
-    return page_shell(title="Essays", description=f"Essays by {AUTHOR}.", body=body, url="/essays/",
-                      fonts=("Regular", "SemiBold", "Italic"))
+
+
+def render_essays_redirect() -> str:
+    """/essays/ used to be its own page; the list now lives on the home page."""
+    target = SITE_URL + "/#essays"
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Essays · {esc(SITE_NAME)}</title>
+<link rel="canonical" href="{SITE_URL}/">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/#essays">
+<script>location.replace("/#essays")</script>
+</head>
+<body><p>The essays are now on the <a href="{target}">home page</a>.</p></body>
+</html>
+"""
 
 
 def render_404() -> str:
     body = f"""<section class="notfound">
 {DRAGON_USE}
 <h1>Not found</h1>
-<p>There is nothing here. Try the <a href="/">home page</a> or the <a href="/essays/">essays</a>.</p>
+<p>There is nothing here. Try the <a href="/">home page</a>, where the <a href="/#essays">essays</a> are listed.</p>
 </section>"""
     return page_shell(title="Not found", description="Page not found.", body=body, url="/404.html")
 
@@ -866,7 +893,7 @@ def write(path: Path, content: str | bytes) -> None:
 
 def copy_static() -> None:
     for src in STATIC.rglob("*"):
-        if src.is_dir() or src.name in ("style.css", "katex.css", "popup.js", "eyes.js", "fire.js", "dragon.svg", "README.md"):
+        if src.is_dir() or src.name in ("style.css", "katex.css", "popup.js", "eyes.js", "fire.js", "essays.js", "dragon.svg", "README.md"):
             continue
         dest = OUT / src.relative_to(STATIC)
         dest.parent.mkdir(parents=True, exist_ok=True)
@@ -928,10 +955,10 @@ def build(include_drafts: bool, proof: bool, do_check: bool) -> None:
         write(p.out_path, render_post(p))
     for pg in pages:
         if pg.template == "home":
-            write(pg.out_path, render_home(pg))
+            write(pg.out_path, render_home(pg, posts))
         else:
             write(pg.out_path, render_page(pg))
-    write(OUT / "essays" / "index.html", render_index(posts))
+    write(OUT / "essays" / "index.html", render_essays_redirect())
     write(OUT / "404.html", render_404())
     write(OUT / "feed.xml", render_feed(posts))
     write(OUT / "sitemap.xml", render_sitemap(posts + [pg for pg in pages]))

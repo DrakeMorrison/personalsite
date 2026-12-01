@@ -9,7 +9,7 @@ is a small inline one for link previews.
 | Path | What |
 | --- | --- |
 | `posts/<slug>.md` | Essays. The filename is the URL: `/essays/<slug>/`. |
-| `pages/<slug>.md` | Standalone pages: `/<slug>/`. `pages/index.md` is the home page. |
+| `pages/<slug>.md` | Standalone pages: `/<slug>/`. `pages/index.md` is the home page: bio, links, then the list of every essay, paged by `static/essays.js` (`ESSAYS_PER_PAGE` in `build.py`). `/essays/` redirects there. |
 | `src-assets/<slug>/` | Image originals. Referenced from markdown as `/assets/<slug>/name.png`. |
 | `static/` | Copied into `docs/` as-is (fonts, favicon, CNAME). `style.css`, `popup.js`, and `dragon.svg` are inlined. |
 | `static/archive/<host>/<sha1>.html` | Local copies of every external link, served at `/archive/…`. Committed. |
@@ -92,7 +92,12 @@ every page and does nothing on touch devices.
 
 ## Design notes
 
-Warm off-white page, near-black ink, and one accent: links are "rubricated" in an
-ember red (`--fire`). Body text is EB Garamond; initials are EB Garamond Initials
+The palette is a Doppler shift. The light theme is the redshift: cold white page, near-black
+ink, crimson links (`--fire`). The dark theme is the blueshift: night-sky page, blue links.
+In both, a link shifts to the other side's colour (`--shift`) as the pointer reaches it.
+Clicking empty background on the home page makes the dragon breathe fire, which starts in the
+current theme's colour, shifts through violet as it spreads, and leaves the other theme
+behind it. The background dragon (home page only) is tinted pale red to pale blue, with the
+blue end turning to face the pointer. Body text is EB Garamond; initials are EB Garamond Initials
 (letter in ink, embellishment in fire). The dragon mark is the Noto Emoji dragon.
 Every external link carries a small superscript `a` pointing at its archived copy under `/archive/`.

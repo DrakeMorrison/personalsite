@@ -1,15 +1,22 @@
 /* drakemorrison.net — inlined into every page by build.py */
 :root {
-  --bg: #f9f4ee;
-  --ink: #100f0d;
-  --muted: #6f6a64;
-  --rule: #e4e1da;
-  --paper-2: #f3ece3;
-  --fire: #bf3f1b;  /* 4.5:1 even over the background dragon */
-  --fire-deep: #b03a18;
-  --fire-wash: #f5dccf;
-  --dragon: #f5ece3;
-  --shadow: rgba(16, 15, 13, 0.16);
+  /* Doppler palette. The light theme is the redshift: cold white paper, crimson accent.
+     The dark theme is the blueshift: night sky, blue accent. The home dragon's breath
+     (fire.js) carries the page from one to the other, and --shift is always the other
+     side's colour: what a link turns into as the pointer approaches it. */
+  --bg: #f7f7f9;
+  --ink: #0f1115;
+  --muted: #5a606b;
+  --rule: #dfe1e7;
+  --paper-2: #eceef3;
+  --fire: #c4122f;
+  --shift: #1b3fd6;
+  --fire-wash: #f6d3da;
+  --dragon-red: #f5e6ea;   /* the background dragon: receding side */
+  --dragon-blue: #e3e9f8;  /* and the side facing the pointer */
+  --flame-red: #dc1a3c;    /* the breath itself, the same on both themes */
+  --flame-blue: #3264ff;
+  --shadow: rgba(15, 17, 21, 0.16);
   --measure: 43rem;
   --fs: 1.375rem;
   --lh: 1.42;
@@ -19,16 +26,17 @@
 }
 /* dark theme: set by the home dragon's fire (fire.js), remembered in localStorage */
 :root[data-theme="dark"] {
-  --bg: #171411;
-  --ink: #ebe3d7;
-  --muted: #a1988c;
-  --rule: #332d27;
-  --paper-2: #211d19;
-  --fire: #e5683f;
-  --fire-deep: #f08a62;
-  --fire-wash: #4a2617;
-  --dragon: #1f1b17;
-  --shadow: rgba(0, 0, 0, 0.5);
+  --bg: #0b0e17;
+  --ink: #e4e7ee;
+  --muted: #979eae;
+  --rule: #242a3a;
+  --paper-2: #131827;
+  --fire: #7aa2ff;
+  --shift: #ff6078;
+  --fire-wash: #1d3476;
+  --dragon-red: #1c1420;
+  --dragon-blue: #111a33;
+  --shadow: rgba(0, 0, 0, 0.55);
   color-scheme: dark;
 }
 @font-face { font-family: "EB Garamond"; font-weight: 400; font-style: normal; font-display: swap;
@@ -60,9 +68,10 @@ body {
 @media (max-width: 40em) { :root { --fs: 1.25rem; } }
 main { max-width: var(--measure); margin: 0 auto; padding: 0 1.25rem 5rem; }
 
-a { color: var(--fire); text-decoration: none; }
+a { color: var(--fire); text-decoration: none; transition: color 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) { a { transition: none; } }
 a:hover, a:focus-visible {
-  color: var(--fire-deep);
+  color: var(--shift);
   text-decoration: underline;
   text-underline-offset: 0.14em;
   text-decoration-thickness: 1px;
@@ -79,10 +88,10 @@ a:hover, a:focus-visible {
   justify-content: space-between;
 }
 .site-head .mark { display: block; line-height: 0; color: var(--fire); }
-.site-head .mark:hover { color: var(--fire-deep); }
+.site-head .mark:hover { color: var(--shift); }
 .site-head .dragon { width: 2rem; height: 2rem; }
 .site-head nav a { color: var(--muted); font-style: italic; margin-left: 1.2rem; }
-.site-head nav a:hover { color: var(--fire-deep); }
+.site-head nav a:hover { color: var(--shift); }
 .site-foot {
   max-width: calc(var(--measure) - 2.5rem);
   margin: 0 auto;
@@ -96,7 +105,7 @@ a:hover, a:focus-visible {
   flex-wrap: wrap;
 }
 .site-foot a { color: var(--muted); }
-.site-foot a:hover { color: var(--fire-deep); }
+.site-foot a:hover { color: var(--shift); }
 .dragon { fill: currentColor; }
 
 /* Headings and text */
@@ -119,7 +128,7 @@ hr { border: 0; border-top: 1px solid var(--rule); margin: 2rem 0; }
 .post-head h1 { max-width: 34rem; margin: 0 auto 0.7rem; }
 .post-meta { color: var(--muted); font-style: italic; font-size: 0.88em; margin: 0; }
 .post-meta a { color: inherit; }
-.post-meta a:hover { color: var(--fire-deep); }
+.post-meta a:hover { color: var(--shift); }
 .post-meta .sep { margin: 0 0.35em; }
 .post-meta .mi { white-space: nowrap; }
 
@@ -189,9 +198,9 @@ a.arc {
   color: var(--muted);
   letter-spacing: 0.02em;
 }
-a.arc:hover { color: var(--fire-deep); text-decoration: none; }
+a.arc:hover { color: var(--shift); text-decoration: none; }
 
-/* Essays index */
+/* Essays list (on the home page) and its pager (essays.js) */
 ol.essays { list-style: none; padding: 0; margin: 0.5rem 0 0; }
 ol.essays li {
   display: flex;
@@ -201,6 +210,7 @@ ol.essays li {
   padding: 0.5em 0;
   border-bottom: 1px solid var(--rule);
 }
+ol.essays li[hidden] { display: none; }
 ol.essays time {
   margin-left: auto;
   color: var(--muted);
@@ -213,28 +223,57 @@ ol.essays time {
   ol.essays li { flex-direction: column; gap: 0.1rem; }
   ol.essays time { margin-left: 0; }
 }
+.pager {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  margin-top: 1.1rem;
+  font-size: 0.9em;
+  font-style: italic;
+  color: var(--muted);
+}
+.pager[hidden] { display: none; }
+.pager button {
+  font: inherit;
+  color: var(--fire);
+  background: none;
+  border: 0;
+  padding: 0.4em 0;
+  min-width: 5.5em;
+  cursor: pointer;
+  transition: color 0.18s ease-out;
+}
+.pager .prev { text-align: left; }
+.pager .next { text-align: right; }
+.pager button:hover, .pager button:focus-visible { color: var(--shift); }
+.pager button:disabled { visibility: hidden; }
 
 /* Home */
-.home { text-align: center; padding-top: 8vh; }
+.home { text-align: center; padding-top: 5vh; }
 .home img { width: 6.5rem; height: 6.5rem; border-radius: 50%; object-fit: cover; object-position: top; margin: 0 auto 1rem; }
-.home h1.name { font-weight: 400; font-size: 2.4rem; margin: 0 0 0.4rem; letter-spacing: 0.01em; }
-.home .intro { color: var(--muted); font-style: italic; margin: 0 0 1.6rem; }
-.home nav ul { list-style: none; padding: 0; margin: 0; }
-.home nav li { margin: 0.35em 0; font-size: 1.1em; }
-.home-body { margin-top: 3.5rem; }
-.home-body h2 {
+/* the name carries the palette: a faint red fringe trailing, a blue one leading */
+.home h1.name {
+  font-weight: 400; font-size: 2.4rem; margin: 0 0 0.4rem; letter-spacing: 0.01em;
+  text-shadow: -0.035em 0 color-mix(in srgb, var(--flame-red) 55%, transparent),
+               0.035em 0 color-mix(in srgb, var(--flame-blue) 55%, transparent);
+}
+.home .intro { color: var(--muted); font-style: italic; margin: 0 0 0.5rem; }
+.home .about { margin: 0 0 1.1rem; }
+.home .about p:last-child { margin-bottom: 0; }
+.home nav ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2em 1.6em; }
+.home nav li { margin: 0; font-size: 1.05em; }
+.home-essays { margin-top: 3rem; scroll-margin-top: 1rem; }
+.home-essays h2 {
   font-size: 1rem;
   font-variant-caps: small-caps;
   letter-spacing: 0.06em;
   color: var(--muted);
   font-weight: 600;
-  margin: 2.2rem 0 0.5rem;
+  margin: 0;
   border-top: 1px solid var(--rule);
   padding-top: 1.2rem;
 }
-.home-body ul { list-style: none; padding: 0; }
-.home-body li { margin: 0.5em 0; }
-.desc { color: var(--muted); }
 
 /* Not found */
 .notfound { text-align: center; padding-top: 10vh; }
@@ -261,12 +300,14 @@ ol.essays time {
    KaTeX's default 1.21em is tuned for Computer Modern next to Latin Modern; tone it down for Garamond. */
 .katex { font-size: 1.1em; }
 .katex-display { margin: 1.2em 0; overflow-x: auto; overflow-y: hidden; }
-.math-error { color: var(--fire, #c7421c); }
+.math-error { color: var(--fire); }
 
-/* background dragon on every page (eyes.js moves the pupil, fire.js breathes) */
+/* background dragon, home page only (eyes.js moves the pupil and turns the tint, fire.js breathes) */
 .bg-dragon { position: fixed; inset: 0; z-index: -1; display: grid; place-items: center; pointer-events: none; overflow: hidden; }
 .bg-dragon svg { height: min(94vh, 125vw); width: auto; }
-.bg-dragon .body { fill: var(--dragon); }
-.bg-dragon .sclera { fill: var(--bg); stroke: var(--dragon); stroke-width: 0.35; }
-.bg-dragon .pupil { fill: var(--dragon); }
+.bg-dragon .body { fill: url(#dragon-shift); }
+.bg-dragon .red { stop-color: var(--dragon-red); }
+.bg-dragon .blue { stop-color: var(--dragon-blue); }
+.bg-dragon .sclera { fill: var(--bg); stroke: var(--dragon-blue); stroke-width: 0.35; }
+.bg-dragon .pupil { fill: var(--dragon-blue); }
 .fire { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 50; pointer-events: none; }

@@ -1,7 +1,10 @@
 /* Click the page background and the dragon breathes fire at that spot. Drawn like the glyph
-   and the initials: flat flame tongues in the site's fire colour with woodcut cut-outs, no
-   gradients or glow. A wall of flame spreads until it covers the screen, the theme flips
-   light <-> dark underneath it, then it breaks into upright flames that die down one by one.
+   and the initials: flat flame tongues with woodcut cut-outs, no gradients or glow. A wall of
+   flame spreads until it covers the screen, the theme flips light <-> dark underneath it, then
+   it breaks into upright flames that die down one by one.
+   The fire is Doppler-shifted. It leaves the mouth in the colour of the theme you are on (red
+   on the light page, blue on the dark one) and shifts through violet as the wall comes at you,
+   arriving in the colour of the theme it leaves behind.
    The choice is remembered (build.py's THEME_INIT reads it). */
 (() => {
 const svg = document.querySelector(".bg-dragon svg");
@@ -46,7 +49,14 @@ cv.width = W * dpr; cv.height = H * dpr;
 document.body.appendChild(cv);
 const ctx = cv.getContext("2d");
 ctx.scale(dpr, dpr);
-const FIRE = getComputedStyle(root).getPropertyValue("--fire").trim() || "#bf3f1b";
+const css = getComputedStyle(root);
+const rgb = (name, fallback) => {
+const h = (css.getPropertyValue(name).trim() || fallback).replace("#", "");
+return [0, 2, 4].map(i => parseInt(h.slice(i, i + 2), 16));
+};
+const RED = rgb("--flame-red", "#dc1a3c"), BLUE = rgb("--flame-blue", "#3264ff");
+const [FROM, TO] = root.dataset.theme === "dark" ? [BLUE, RED] : [RED, BLUE];
+const shade = k => "rgb(" + FROM.map((c, i) => Math.round(c + (TO[i] - c) * k)).join(",") + ")";
 
 const m = mouth();
 const ang = Math.atan2(ty - m.y, tx - m.x);
@@ -134,7 +144,8 @@ function frame(now) {
 if (!t0) t0 = now;
 const t = now - t0;
 ctx.clearRect(0, 0, W, H);
-ctx.fillStyle = FIRE;
+// the shift: none while the jet is in flight, all of it by the time the wall has covered the screen
+ctx.fillStyle = shade(flipped ? 1 : ease(Math.max(0, Math.min(1, (t - reach) / SPREAD))));
 
 // the breath: one tapering jet from the mouth to the target, its edges trailing flame licks
 if (!flipped) {
