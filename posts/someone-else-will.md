@@ -3,6 +3,7 @@ title: "“Someone Else Will” Is a Cheap Justification"
 date: 2026-11-25
 updated: 2026-11-30
 description: "“If I don't take the job, someone else will” is the argument I hear most for joining a frontier AI lab. It computes the wrong counterfactual, “better me than someone worse” needs costly signals to back it, and it skips the work of keeping the incentives from corrupting you."
+canonical: https://www.lesswrong.com/posts/ZR2XMCAQoYwDtBDgN/someone-else-will-is-a-cheap-justification
 lw_id: ZR2XMCAQoYwDtBDgN
 draft: false
 ---
@@ -10,7 +11,7 @@ If you get an offer from a frontier AI lab, you are faced with a choice. It can 
 
 There are cases where it makes sense to work at a frontier AI lab, but those cases are justified by *different* arguments. Joining an ethically dubious enterprise, because someone will and it might as well be you who benefits, is a weak argument for something that is one of the main ways you have impact on the world.
 
-## You’re computing the wrong counterfactual
+# You’re computing the wrong counterfactual
 
 One reason the argument fails is you are computing the wrong counterfactual. You’re not choosing between worlds where you join or someone else joins (so who it is in particular doesn't matter); you're choosing between joining an AI lab and what you would do instead. Joining the AI lab costs whatever you would have done otherwise.
 
@@ -18,7 +19,7 @@ You can choose options that are better by your own lights. You can spend time ex
 
 If you're the sort of person who's getting recruited by top AI labs, then you can get a job at many, many other places who would be very happy to have you. Think of your other options and compute the real counterfactual.
 
-## "Better me than someone worse" needs proof
+# "Better me than someone worse" needs proof
 
 There’s a stronger version of the argument: better that I, someone who cares about safety, fills the role than someone who doesn’t. I claim this is only true if you are willing to make costly signals of your virtue. Otherwise how could anyone, especially yourself, verify you aren't the one that's worse?
 
@@ -28,7 +29,7 @@ The signal needs to be real. To the extent it’s not, I don’t believe you, an
 
 Putting yourself in this position, in the middle of the vortex of forces moving upon you to sway your reasoning, makes it difficult to trust yourself. In cases like this it's extremely important to get advice and opinions from people you trust who are not subject to those same forces. People who will keep you honest, and whose opinion you value enough that they could sway you.
 
-## Red lines only work if they're binding
+# Red lines only work if they're binding
 
 If you're going to take that step anyway, if you feel you must, then how do you guard against being changed by participating? How do you prevent yourself from ending up with beliefs and taking actions you wouldn't have endorsed previously?
 
@@ -44,7 +45,7 @@ This is hard to get right, because you will definitely learn new things that wil
 
 That’s how incentives get you. They piggyback off your own reason, guiding you into using all your powers of argument to find better justifications for their bottom line. [The smarter you are, the better arguments you’ll find.](https://www.lesswrong.com/posts/AdYdLP2sRqPMoe8fb/knowing-about-biases-can-hurt-people)
 
-## What I’d ask a friend
+# What I’d ask a friend
 
 If a friend came up to me and told me they were joining an AI lab, and justified themselves with this argument, I would think them unwise.
 
