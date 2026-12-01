@@ -48,11 +48,11 @@
     "fetched": "2026-09-06"
   },
   "https://sffbookreview.wordpress.com/buchpreise-und-awards/sff-awards-and-reading-lists/npr-top-100-science-fiction-and-fantasy-books/": {
-    "status": "ok",
-    "checked": "2026-11-27",
-    "error": "blocked by a bot check",
     "archived": "https://web.archive.org/web/20261127231454/https://sffbookreview.wordpress.com/buchpreise-und-awards/sff-awards-and-reading-lists/npr-top-100-science-fiction-and-fantasy-books/",
-    "timestamp": "20261127231454"
+    "timestamp": "20261127231454",
+    "status": "failed",
+    "checked": "2026-11-30",
+    "error": "blocked by a bot check"
   },
   "https://www.lesswrong.com/posts/34XxbRFe54FycoCDw/the-bottom-line": {
     "status": "ok",
@@ -69,6 +69,30 @@
     "fetched": "2026-11-27",
     "archived": "https://web.archive.org/web/20261015102829/https://www.lesswrong.com/posts/64FdKLwmea8MCLWkE/the-neglected-virtue-of-scholarship",
     "timestamp": "20261015102829"
+  },
+  "https://www.lesswrong.com/posts/9QxnfMYccz9QRgZ5z/the-costly-coordination-mechanism-of-common-knowledge": {
+    "status": "ok",
+    "checked": "2026-11-30",
+    "local": "/archive/www.lesswrong.com/6efb179065582a0aeb902af56e114212fa84712e.html",
+    "fetched": "2026-11-30",
+    "archived": "https://web.archive.org/web/20261127064515/https://www.lesswrong.com/posts/9QxnfMYccz9QRgZ5z/the-costly-coordination-mechanism-of-common-knowledge",
+    "timestamp": "20261127064515"
+  },
+  "https://www.lesswrong.com/posts/AdYdLP2sRqPMoe8fb/knowing-about-biases-can-hurt-people": {
+    "status": "ok",
+    "checked": "2026-11-30",
+    "local": "/archive/www.lesswrong.com/7e79c73c661cd028ac6a06f040187cd42d326d51.html",
+    "fetched": "2026-11-30",
+    "archived": "https://web.archive.org/web/20260609074042/https://www.lesswrong.com/posts/AdYdLP2sRqPMoe8fb/knowing-about-biases-can-hurt-people",
+    "timestamp": "20260609074042"
+  },
+  "https://www.lesswrong.com/posts/Be3ertyJfwDdQucdd/how-should-turntrout-handle-his-deepmind-equity-situation": {
+    "status": "ok",
+    "checked": "2026-11-30",
+    "local": "/archive/www.lesswrong.com/409eef265eaf1e40f546c7b83c3a81fa094045b7.html",
+    "fetched": "2026-11-30",
+    "archived": "https://web.archive.org/web/20261109044522/https://www.lesswrong.com/posts/Be3ertyJfwDdQucdd/how-should-turntrout-handle-his-deepmind-equity-situation",
+    "timestamp": "20261109044522"
   },
   "https://www.lesswrong.com/posts/ECRc2Hzi7iFYXsiqo/what-book-to-read-next": {
     "status": "ok",
