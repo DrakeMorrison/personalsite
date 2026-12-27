@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Catharsis · Drake Morrison</title>
+<meta name="description" content="A work-in-progress tabletop roleplaying game about proving what you believe by what you pay for it.">
+<meta name="author" content="Drake Morrison">
+<link rel="canonical" href="https://drakemorrison.net/catharsis/">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="alternate" type="application/atom+xml" title="Drake Morrison" href="/feed.xml">
+<meta property="og:site_name" content="Drake Morrison">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Catharsis">
+<meta property="og:description" content="A work-in-progress tabletop roleplaying game about proving what you believe by what you pay for it.">
+<meta property="og:url" content="https://drakemorrison.net/catharsis/">
+<meta name="twitter:card" content="summary">
+<script>try{if(localStorage.getItem("theme")==="dark")document.documentElement.dataset.theme="dark"}catch(e){}</script>
+<link rel="preload" href="/fonts/EBGaramond-Regular.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/EBGaramond-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<style>:root{--bg:#f7f7f9;--ink:#0f1115;--muted:#5a606b;--rule:#dfe1e7;--paper-2:#eceef3;--fire:#c4122f;--shift:#1b3fd6;--fire-wash:#f6d3da;--dop-red:#c4122f;--dop-blue:#1b3fd6;--dop-blend:screen;--flame-red:#dc1a3c;--flame-blue:#3264ff;--spectrum:linear-gradient(90deg,var(--flame-red),#8a3fb0,var(--flame-blue));--shadow:rgba(15,17,21,0.16);--measure:43rem;--fs:1.375rem;--lh:1.42;--serif:"EB Garamond",Garamond,"Times New Roman",serif;--mono:ui-monospace,"Cascadia Mono",Menlo,Consolas,monospace;color-scheme:light}:root[data-theme="dark"]{--bg:#0b0e17;--ink:#e4e7ee;--muted:#979eae;--rule:#242a3a;--paper-2:#131827;--fire:#7aa2ff;--shift:#ff6078;--fire-wash:#1d3476;--dop-red:#ff7d90;--dop-blue:#7aa2ff;--dop-blend:multiply;--shadow:rgba(0,0,0,0.55);color-scheme:dark}@font-face{font-family:"EB Garamond";font-weight:400;font-style:normal;font-display:swap;src:url(/fonts/EBGaramond-Regular.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"EB Garamond";font-weight:400;font-style:italic;font-display:swap;src:url(/fonts/EBGaramond-Italic.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"EB Garamond";font-weight:600;font-style:normal;font-display:swap;src:url(/fonts/EBGaramond-SemiBold.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}@font-face{font-family:"EB Garamond Initials F1";font-display:block;src:url(/fonts/EBGaramond-InitialsF1.woff2) format("woff2");unicode-range:U+0041-005A}@font-face{font-family:"EB Garamond Initials F2";font-display:block;src:url(/fonts/EBGaramond-InitialsF2.woff2) format("woff2");unicode-range:U+0041-005A}*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--bg);color:var(--ink);font:400 var(--fs)/var(--lh) var(--serif);font-kerning:normal;font-variant-ligatures:common-ligatures;text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}@media (max-width:40em){:root{--fs:1.25rem}}main{max-width:var(--measure);margin:0 auto;padding:0 1.25rem 5rem}a{color:var(--fire);text-decoration:none;transition:color 0.18s ease-out}@media (prefers-reduced-motion:reduce){a{transition:none}}a:hover,a:focus-visible{color:var(--shift);text-decoration:underline;text-underline-offset:0.14em;text-decoration-thickness:1px}::selection{background:var(--fire-wash)}.site-head{max-width:var(--measure);margin:0 auto;padding:1.4rem 1.25rem 2.2rem;display:flex;align-items:center;justify-content:space-between}.site-head .mark{display:block;line-height:0;color:var(--fire)}.site-head .mark:hover{color:var(--shift)}.site-head .dragon{width:2rem;height:2rem}.site-foot{max-width:calc(var(--measure) - 2.5rem);margin:0 auto;padding:1.5rem 0 3rem;border-top:1px solid;border-image:var(--spectrum) 1;color:var(--muted);font-size:0.86em;font-style:italic;display:flex;gap:1.2rem;flex-wrap:wrap}.site-foot a{color:var(--muted)}.site-foot a:hover{color:var(--shift)}.dragon{fill:currentColor}h1,h2,h3,h4{font-weight:600;line-height:1.15;color:var(--ink);letter-spacing:-0.005em}h1{font-size:2.1rem;margin:0 0 0.6rem}article h2{font-size:1.35em;margin:2.6rem 0 0.8rem}article h3{font-size:1.15em;margin:2rem 0 0.6rem}article h4{font-size:1em;margin:1.6rem 0 0.4rem}p{margin:0 0 1.1em}p.note{font-style:italic;color:var(--muted)}ul,ol{margin:0 0 1.1em;padding-left:1.4em}li{margin:0 0 0.45em}li>p{margin-bottom:0.5em}strong{font-weight:600}hr{border:0;border-top:1px solid var(--rule);margin:2rem 0}.post-head{text-align:center;margin:1.5rem 0 2.8rem}article{--tint:var(--tl,var(--fire))}:root[data-theme="dark"] article{--tint:var(--td,var(--fire))}.post-head::after{content:"";display:block;width:5.5rem;height:1px;margin:1.3rem auto 0;background:var(--tint)}#strip,#stripnav,#striptip{position:fixed;top:0;left:max(0px,calc(50vw - var(--measure) / 2 - 176px))}#strip{pointer-events:none}#stripnav a{position:absolute;width:18px;height:18px;border-radius:50%}#stripnav a:focus-visible{outline:1.5px solid var(--fire);outline-offset:1px}#striptip{margin:-5px 0 0 92px;max-width:15rem;padding:4px 9px 5px;font-size:0.74em;line-height:1.2;pointer-events:none;background:var(--bg);border:1px solid var(--rule);border-radius:2px;box-shadow:0 4px 14px var(--shadow);opacity:0;transition:opacity 0.1s;z-index:6}#striptip.on{opacity:1}@media (max-width:62rem){#strip,#stripnav,#striptip{display:none}}.post-head h1{max-width:34rem;margin:0 auto 0.7rem}.post-meta{color:var(--muted);font-style:italic;font-size:0.88em;margin:0}.post-meta a{color:inherit}.post-meta a:hover{color:var(--shift)}.post-meta .sep{margin:0 0.35em}.post-meta .mi{white-space:nowrap}.dropcap{font-family:"EB Garamond Initials F2",var(--serif);color:var(--ink);float:left;font-size:3.9rem;line-height:0.8;padding:0.12em 0.1em 0 0;margin:0;position:relative;font-weight:400;font-style:normal}.dropcap::before{content:attr(data-l);font-family:"EB Garamond Initials F1",var(--serif);color:var(--tint,var(--fire));position:absolute;left:0;top:0;padding:inherit;pointer-events:none}blockquote{margin:1.6rem 0;padding:0 0 0 1.1rem;border-left:2px solid;border-image:linear-gradient(to bottom,var(--flame-red),var(--flame-blue)) 1}blockquote p:last-child{margin-bottom:0}.divider{text-align:center;margin:2.6rem 0;color:var(--fire);line-height:0}.divider .dragon{width:2.4rem;height:2.4rem}figure{margin:2rem 0}img{max-width:100%;height:auto;display:block;margin:0 auto}figcaption{text-align:center;color:var(--muted);font-style:italic;font-size:0.86em;margin-top:0.5rem}code{font-family:var(--mono);font-size:0.78em}pre{background:var(--paper-2);padding:0.9rem 1rem;overflow-x:auto;line-height:1.35;margin:0 0 1.4em}pre code{font-size:0.72em}table{border-collapse:collapse;margin:1.6rem 0;font-size:0.92em}th,td{padding:0.35em 0.7em;border-bottom:1px solid var(--rule);text-align:left;vertical-align:top}th{border-bottom-color:var(--ink);font-weight:600}.table-wrap{overflow-x:auto}.pn{display:flex;justify-content:space-between;gap:1.6rem;margin-top:3.4rem;padding-top:1.1rem;border-top:1px solid var(--rule);font-size:0.92em;line-height:1.25}.pn a{max-width:47%;color:var(--ink);--tint:var(--tl,var(--fire))}:root[data-theme="dark"] .pn a{--tint:var(--td,var(--fire))}.pn a small{display:block;font-size:0.62em;letter-spacing:0.18em;text-transform:uppercase;color:var(--tint);margin-bottom:0.3em}.pn a:hover,.pn a:focus-visible{color:var(--tint);text-decoration:none}.pn .older{text-align:right;margin-left:auto}sup{line-height:0;font-size:0.68em;vertical-align:super}a.footnote-ref{padding:0 0.08em}.footnotes{margin-top:3.2rem;padding-top:1.2rem;border-top:1px solid;border-image:var(--spectrum) 1;font-size:0.86em}.footnotes ol{padding-left:1.5em;margin:0}.footnotes li{margin:0.4em 0}.footnotes li p{margin:0 0 0.4em}.footnote-backref{margin-left:0.3em;font-size:0.85em}a.arc{font-size:0.6em;vertical-align:super;line-height:0;padding:0.7em 0.5em;margin:0 -0.35em 0 -0.25em;color:var(--muted);letter-spacing:0.02em}a.arc:hover{color:var(--shift);text-decoration:none}body.home-page{font-size:19px;line-height:1.3;overflow-x:hidden}#home{position:relative;min-height:100vh;min-height:100dvh;overflow:hidden;max-width:none;margin:0;padding:0}#plate,#line{position:absolute;left:0;top:0;pointer-events:none}#col{position:relative;width:clamp(300px,33vw,400px);margin-left:clamp(24px,5vw,64px);padding:44px 0 26px}#who{display:flex;gap:18px;align-items:center}#who img{width:72px;height:72px;border-radius:50%;object-fit:cover;object-position:top;flex:none;margin:0;box-shadow:0 0 0 1px var(--bg),0 0 0 2px var(--muted)}#who h1{font-weight:400;font-size:41px;line-height:1;margin:0 0 6px;letter-spacing:-0.012em;white-space:nowrap}#who .bio{margin:0;font-style:italic;font-size:19px;color:var(--muted);white-space:nowrap}#col .about{margin:16px 0 0;font-size:17px;color:var(--muted)}#col .about p{margin:0}#links{display:flex;gap:26px;margin:20px 0 0;padding:0}#links a{font-size:13px;letter-spacing:0.2em;text-transform:uppercase;text-decoration:none;color:var(--ink);padding-bottom:3px;border-bottom:1px solid var(--fire)}#links a:hover,#links a:focus-visible{color:var(--fire);text-decoration:none}#essays{margin-top:40px;scroll-margin-top:1rem}#essays h2{font-weight:400;font-size:13px;letter-spacing:0.24em;text-transform:uppercase;color:var(--muted);margin:0 0 8px;padding:0 0 9px 8px;border-bottom:1px solid var(--rule)}#list{list-style:none;margin:0;padding:0}#list li{margin:0}#list a{display:grid;grid-template-columns:10px 1fr auto;column-gap:12px;align-items:baseline;padding:6px 8px;text-decoration:none;color:var(--ink);border-radius:3px;--tint:var(--tl,var(--fire));transition:background-color 0.12s}:root[data-theme="dark"] #list a,:root[data-theme="dark"] #tip{--tint:var(--td,var(--fire))}#list .mk{width:8px;height:8px;border-radius:50%;background:var(--tint);align-self:start;margin-top:0.48em;transition:transform 0.12s;box-shadow:0 0 0 3px color-mix(in srgb,var(--tint) 22%,transparent)}#list .t{font-size:19.5px;line-height:1.24;text-wrap:balance}#list time{font-size:12.5px;letter-spacing:0.1em;text-transform:uppercase;white-space:nowrap;color:var(--tint)}#list a.hot,#list a:hover,#list a:focus-visible{background:color-mix(in srgb,var(--tint) 14%,transparent);color:var(--ink);text-decoration:none}#list a.hot .mk,#list a:hover .mk,#list a:focus-visible .mk{transform:scale(1.45)}#list a:focus-visible{outline:1.5px solid var(--tint);outline-offset:2px}#events a{position:absolute;left:0;top:0;width:30px;height:30px;border-radius:50%;cursor:pointer}#tip{position:absolute;left:0;top:0;pointer-events:none;max-width:250px;padding:5px 10px 6px;font-size:16px;line-height:1.2;background:var(--bg);border:1px solid var(--rule);border-radius:2px;opacity:0;transition:opacity 0.1s;--tint:var(--tl,var(--fire))}#tip.on{opacity:1}#tip small{display:block;font-size:11.5px;letter-spacing:0.1em;text-transform:uppercase;color:var(--tint);margin-top:2px}#home[data-mode="narrow"] #col{margin-left:16px;width:calc(100% - 16px - 96px);padding-top:26px;padding-bottom:40px}#home[data-mode="narrow"] #who{gap:13px;margin-right:-60px}#home[data-mode="narrow"] #who img{width:54px;height:54px}#home[data-mode="narrow"] #who h1{font-size:30px;margin-bottom:4px}#home[data-mode="narrow"] #who .bio{font-size:16.5px}#home[data-mode="narrow"] #col .about{font-size:15.5px}#home[data-mode="narrow"] #links{margin-top:16px;gap:22px}#home[data-mode="narrow"] #essays{margin-top:30px}#home[data-mode="narrow"] #list a{grid-template-columns:10px 1fr;padding:6px}#home[data-mode="narrow"] #list time{grid-column:2;font-size:11.5px;margin-top:1px}#home[data-mode="narrow"] #list .t{font-size:18.5px}.pager{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:14px 0 0;padding:0 8px;font-size:12.5px;letter-spacing:0.14em;text-transform:uppercase;color:var(--muted)}.pager[hidden]{display:none}.pager button{font:inherit;letter-spacing:inherit;text-transform:inherit;color:var(--ink);background:none;border:0;padding:6px 0;border-bottom:1px solid var(--fire);cursor:pointer}.pager button:hover,.pager button:focus-visible{color:var(--fire)}.pager button:disabled{visibility:hidden}.theme-btn{display:inline-flex;align-items:center;gap:9px;background:none;border:0;padding:6px 8px;font:inherit;font-style:normal;font-size:12.5px;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);cursor:pointer}.theme-btn:hover{color:var(--ink)}.theme-btn:focus-visible{outline:1.5px solid var(--fire);outline-offset:2px}.theme-btn .sw{width:11px;height:11px;transform:rotate(45deg);border:1px solid currentColor;background:linear-gradient(90deg,var(--flame-red) 50%,var(--flame-blue) 50%)}body.home-page .theme-btn{position:absolute;top:30px;right:34px;z-index:5}@media (max-width:759px){body.home-page .theme-btn{top:12px;right:8px}.theme-btn .lbl{display:none}.theme-btn .sw{width:13px;height:13px}}::view-transition{pointer-events:none}:root.theming::view-transition-old(root),:root.theming::view-transition-new(root){animation:none;mix-blend-mode:normal}:root.theming::view-transition-old(root){animation:vthold 0.86s linear both}@keyframes vthold{from{opacity:1}to{opacity:1}}@view-transition{navigation:auto}::view-transition-old(root),::view-transition-new(root){animation-duration:0.18s}:root:not(.theming) #line,:root:not(.theming) #strip{view-transition-name:worldline}::view-transition-group(worldline){animation-duration:0.36s;animation-timing-function:cubic-bezier(0.3,0,0.15,1)}::view-transition-old(worldline),::view-transition-new(worldline){animation-duration:0.36s;height:100%}@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}.notfound{text-align:center;padding-top:10vh}.notfound .dragon{width:5rem;height:5rem;color:var(--fire)}.popup{position:absolute;z-index:10;width:min(34rem,calc(100vw - 1.5rem));background:var(--bg);border:1px solid var(--rule);border-radius:4px;box-shadow:0 10px 32px var(--shadow);overflow:hidden;opacity:0;transition:opacity 0.12s ease-out}.popup.on{opacity:1}.popup iframe{display:block;width:100%;height:22rem;border:0;background:#fff}@media (prefers-reduced-motion:reduce){.popup{transition:none}}.katex{font-size:1.1em}.katex-display{margin:1.2em 0;overflow-x:auto;overflow-y:hidden}.math-error{color:var(--fire)}.doppler{position:fixed;inset:0;z-index:40;pointer-events:none;display:none;background:linear-gradient(to bottom,var(--dop-red),transparent 46%,transparent 54%,var(--dop-blue));mix-blend-mode:var(--dop-blend)}.doppler.on{display:block}.doppler.up{transform:scaleY(-1)}</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="dragon" viewBox="0 0 64 64"><path d="M15.1 58.4Q14.5 58.4 14.1 57.8Q13.7 57.3 13.7 56.4Q13.7 56.1 13.7 55.8Q13.4 55.9 12.7 55.9Q12 55.9 11.4 55.4Q10.9 54.9 10.4 53.6Q9.5 53.6 9.1 54.2Q8.6 54.8 8.3 55.4Q8 56 7.4 56Q7.1 56 6.9 55.9Q6.7 55.7 6.7 55.4Q6.7 54.9 7.2 54.3Q7.7 53.8 7.7 53.5Q7.7 53.1 7.4 53.1Q7.1 53.1 6.9 53.4Q6.6 53.7 6 53.7Q5.2 53.7 5.2 52.9Q5.2 52.3 5.7 52Q6.2 51.7 6.7 51.5Q7.3 51.3 7.3 50.9Q7.3 50.6 6.8 50.5Q6.3 50.4 5.8 50.2Q5.3 50.1 5.3 49.6Q5.3 48.7 6.7 48.7Q8.2 48.7 9.3 49.4Q10.3 50.1 11.3 50.8Q12.2 51.6 13.4 51.6L16.1 55.4V57.3Q16.1 57.8 15.8 58.1Q15.5 58.4 15.1 58.4ZM19.4 57.9 18 56.7 20.8 53.4 22.2 54.6ZM14.3 51.8 13.7 50 18 48.5 18.6 50.2ZM17.8 45 13.2 45V43.1L17.8 43.2ZM12.5 42.7 9 40.5Q8.3 40.8 7.7 41Q7.1 41.2 6.6 41.2Q5.1 41.2 4.5 40.9Q3.9 40.6 3.9 40.1Q3.9 39.2 5.1 39.2Q6.1 39.2 6.6 38.9Q7.2 38.6 7.2 38.1Q7.2 37.8 7.2 37.6Q7.1 37.3 7.1 37.1Q7.1 36.4 7.6 35.8Q8.1 35.3 8.5 34.8Q9 34.3 9 33.9Q9 33.4 8.2 32.9Q7.5 32.5 6.8 32Q6 31.5 6 30.9Q6 30.1 7.2 30.1Q8.3 30.1 9 30.7Q9.6 31.4 10 32.1Q10.4 32.7 10.7 32.7Q11.1 32.7 11.1 32.3Q11.1 31.5 10.7 30.9Q10.2 30.4 9.7 29.9Q9.3 29.5 9.3 29Q9.3 28.7 9.5 28.5Q9.7 28.3 10 28.3Q10.6 28.3 11.2 28.9Q11.8 29.4 12.2 30.2Q12.6 31 12.6 31.6Q12.6 32 13 32Q13.5 32 13.5 31.4Q13.5 30.5 13 29.9Q12.5 29.4 12.5 28.8Q12.5 28.3 13.1 28.3Q13.8 28.3 14.6 29.3Q15.3 30.3 15.3 31.3Q15.3 32.3 14.4 33.8Q13.4 35.4 11.8 37.3L13.7 38.6ZM18.6 40.3 14.5 37.9 15.5 36.3 19.6 38.7ZM21.5 36.3 18.7 32.9 20.2 31.8 23 35.2ZM25.8 33.2 23.6 29.4 25.3 28.5 27.4 32.3ZM50.6 56.5Q50.2 56.5 50.1 56.1Q49.9 55.6 49.8 55.2Q49.8 54.7 49.4 54.7Q49 54.7 48.9 55.1Q48.8 55.5 48.6 55.9Q48.5 56.2 48 56.2Q47.3 56.2 47.3 55.4Q47.3 55.1 47.4 54.9Q47.4 54.7 47.4 54.4Q47.4 54 47.1 54Q46.8 54 46.7 54.4Q46.5 54.8 46.4 55.2Q46.2 55.5 45.8 55.5Q45.2 55.5 45.2 54.4Q45.2 53.1 46.4 51.9Q47.6 50.8 50.4 49.6L50 47.7L53.6 47.1L54.1 49.1Q55.1 49.1 56.1 49.7Q57.1 50.4 57.1 51.4Q57.1 52.4 56.5 52.4Q56.2 52.4 55.8 51.9Q55.4 51.5 54.9 51.5Q54.5 51.5 54.2 51.9Q53.8 52.2 52.9 52.9Q51.8 53.5 51.4 53.7Q51 53.8 51 54.2Q51 54.6 51.2 55Q51.4 55.4 51.4 55.8Q51.4 56.5 50.6 56.5ZM13.8 13.6Q13 13.6 13 12.9Q13 12.2 13.8 12.2Q14.5 12.2 14.5 12.9Q14.5 13.6 13.8 13.6ZM16.2 24.8Q17.5 24.8 18.6 24.2Q19.8 23.5 20.9 23.5H23Q25.8 23.5 27.2 23Q28.6 22.4 29.1 20.9Q30.2 20.2 31 19.4Q31.7 18.5 31.7 17.8Q31.7 17.4 31.4 17.1Q31.2 16.7 30.7 16.7Q30.5 16.7 30.3 16.8Q30.2 17 30 17Q29.8 17 29.8 16.7Q29.8 16.5 29.8 16.2Q29.9 15.8 29.9 15.4Q29.9 14.6 29.4 14.1Q29 13.6 28.5 13.2Q28 12.8 28 12.4Q28 12.1 29 12.1Q30 12.1 30 11.4Q30 10.4 28.3 10.4Q28.2 10.4 28 10.5Q27.8 10.5 27.6 10.5Q27.5 10.5 27.5 10.4Q27.5 10.3 27.8 10.2Q28.1 10.2 28.1 9.8Q28.1 9.3 26.9 9.3Q25.7 9.3 24.9 9.6Q24.2 10 23.8 10Q23.5 10 23.5 9.8Q23.6 9.6 24.1 9.3Q24.7 9 24.7 8.7Q24.7 8.4 23.9 8.4Q23.2 8.4 22.2 9Q21.3 9.7 20.3 10.7Q19.3 11.7 18.6 12.9H15.8Q15.3 11.8 14.4 11.3Q13.5 10.8 13 10.8Q12.6 10.8 12.2 11.6Q11.8 12.4 11.8 13.7Q11.8 15 12.6 15.6Q13.4 16.3 15.2 16.3Q15.6 16.3 16.5 16.2Q17.4 16.2 18.2 16.1Q19 16.1 19.1 16.1Q20.6 16.1 21.5 16.7Q22.4 17.4 22.4 18.6Q22.4 19.7 21.6 20.4Q20.7 21.2 19.5 21.2Q18.8 21.2 18.2 21.6Q17.6 22 17.2 22.5Q16.8 23 16.4 23.3Q16 23.7 15.4 23.7Q14.6 23.7 14.1 23.2Q14.6 24.8 16.2 24.8ZM23 14.2Q23.7 14.2 23.7 13.5Q23.7 12.8 23 12.8Q22.2 12.8 22.2 13.5Q22.2 14.2 23 14.2ZM22.9 15.2Q22.2 15.2 21.6 14.7Q21.1 14.2 21.1 13.5Q21.1 12 23.1 12H26.1Q25.9 13.1 24.9 14.2Q23.9 15.2 22.9 15.2ZM33.2 27.2Q31.7 27.2 29.7 27Q27.7 26.8 26 26.4Q24.2 26.1 23.3 25.7H20.9Q20 25.7 18.7 26.3Q17.4 26.9 15.8 26.9Q13.8 26.9 12.7 25.6Q11.7 24.3 11.7 22.6Q11.7 21.5 12.2 20.8Q12.7 20.1 13.7 20.1Q14.3 20.1 14.7 20.4Q15.1 20.8 15.4 21.4Q16.2 20.2 17.3 19.6Q18.5 19 19.5 19Q20.2 19 20.2 18.5Q20.2 18.2 20 18Q19.8 17.9 19.3 17.9Q18.9 17.9 17.5 18.2Q16.1 18.4 15.2 18.4Q12.5 18.4 10.9 17.2Q9.4 16 9.4 13.7Q9.4 11.4 10.4 10Q11.5 8.6 13 8.6Q14.1 8.6 15.3 9.3Q16.4 10 17.3 11.1Q19.3 8.4 21.1 7.2Q22.9 6.1 25 6.1Q26.5 6.1 27.4 6.4Q28.3 6.7 29.5 7Q30.6 7.4 32.5 7.4Q34.2 7.4 36.2 7Q38.3 6.6 41 6.6Q42.3 6.6 42.9 6.8Q43.4 7 43.4 7.4Q43.4 8 42.8 8.2Q42.1 8.4 41.4 8.7Q40.6 8.9 40.6 9.5Q40.6 9.8 41 10Q41.4 10.2 41.8 10.2Q42.6 10.2 43.1 10Q43.7 9.8 44.4 9.8Q45.8 9.8 45.8 10.5Q45.8 11.1 45 11.4Q44.3 11.8 43.3 11.9Q42.3 12.1 41.6 12.4Q40.9 12.6 40.9 13.1Q40.9 13.5 41.2 13.7Q41.5 13.9 42 13.9Q42.9 13.9 44 13.6Q45.1 13.3 46.1 13.3Q47.1 13.3 47.1 13.9Q47.1 14.6 46.3 15Q45.5 15.3 44.4 15.5Q43.3 15.7 42.5 15.9Q41.7 16.1 41.7 16.6Q41.7 16.9 41.9 17Q42.2 17.2 42.5 17.2Q43.1 17.2 43.9 17Q44.6 16.8 45.3 16.8Q46.6 16.8 46.6 17.7Q46.6 18.4 45.8 18.7Q45 18.9 44.1 19.1Q43.3 19.2 43.3 19.7Q43.3 20.2 44.1 20.2Q44.9 20.2 45.7 20.4Q46.5 20.5 46.5 21.3Q46.5 21.8 45.7 22.3Q44.9 22.7 44 22.7Q43.3 22.7 42.2 22.5Q41.1 22.3 40 22.1Q39 21.8 38.3 21.7L34 23Q34 23.5 34.5 23.7Q35 23.9 35.7 24.1Q36.3 24.3 36.8 24.7Q37.3 25 37.3 25.6Q37.3 26.3 36.4 26.8Q35.5 27.2 33.2 27.2ZM12.5 9.9Q11.8 9.2 11.5 8.4Q11.2 7.5 11.2 6.7Q11.2 5 12.2 3.9Q13.2 2.9 14.8 2.9Q15.8 2.9 16.5 3.2Q17.2 3.5 17.9 3.9Q18.6 4.2 19.5 4.2Q21.5 4.2 21.5 2.8Q21.5 1.5 20.3 1.5Q19.8 1.5 19.4 1.8Q19 2.2 19 2.6H17.5Q17.5 1.5 18.3 0.8Q19.1 0 20.3 0Q21.5 0 22.3 0.8Q23 1.6 23 2.8Q23 4.1 22.1 4.9Q21.1 5.8 19.5 5.8Q18 5.8 16.9 5.1Q15.9 4.4 14.8 4.4Q13.8 4.4 13.2 5Q12.7 5.7 12.7 6.7Q12.7 8 13.6 9ZM30.5 8.1 27.8 6.9Q28 6.6 28.2 6.4Q28.3 6.2 28.4 5.9Q28.7 5 29.1 4.2Q29.6 3.5 30.1 3Q30.7 2.6 31.3 2.6Q32.1 2.6 32.1 3.6Q32.1 4.1 31.6 4.5Q31.1 5 30.6 5.4Q30 5.8 30 6.4Q30 6.9 30.6 6.9Q31.2 6.9 31.8 6.2Q32.3 5.6 33 4.8Q33.6 3.9 34.3 3.3Q34.9 2.6 35.6 2.6Q36 2.6 36.2 2.9Q36.4 3.2 36.4 3.7Q36.4 4.7 35.5 5.6Q34.6 6.6 33.3 7.2Q31.9 7.9 30.5 8.1ZM56.4 30.1Q58.5 33.5 59.3 35.4Q60.1 37.3 60.1 39Q60.1 41.6 58.8 43.7Q57.5 45.8 55.3 47.1Q53.1 48.4 50.4 48.4Q49.6 48.4 48.4 48.3Q47.1 48.2 46 48.1Q44.9 48 44.2 48Q43.5 48 43 48.8Q42.4 49.5 42.1 51.2Q41.5 55 39.5 57.2Q37.5 59.4 34.6 59.4Q34.2 59.8 33.5 60.1Q32.8 60.4 31.9 60.6Q32.2 61 32.5 61.7Q32.8 62.4 32.8 62.9Q32.8 63.4 32.6 63.7Q32.4 63.9 31.9 63.9Q31.2 63.9 30.9 63.4Q30.6 62.9 30.5 62.4Q30.3 61.9 30.1 61.9Q29.8 61.9 29.8 62.4Q29.8 63 29.6 63.5Q29.4 64 28.6 64Q27.9 64 27.7 63.4Q27.6 62.9 27.6 62.3Q27.7 61.8 27.3 61.8Q27 61.8 26.8 62.2Q26.7 62.6 26.4 63Q26.2 63.4 25.8 63.4Q25.4 63.4 25.1 63Q24.9 62.6 24.9 62Q24.9 61.4 25 60.9Q21.3 60.4 18.3 58.2Q15.3 56.1 13.6 52.6Q11.9 49.2 11.9 45.1Q11.9 42.5 12.6 40.2Q13.3 37.9 14.8 35.8Q16.3 33.7 18.8 31.6Q21.3 29.6 24.8 27.4Q28.2 25.4 29.7 23.9Q31.2 22.4 31.2 21.1L39.7 18.4Q40.7 19.1 41.3 20.8Q41.8 22.5 41.8 24.8Q41.8 28.1 40.2 30.8Q38.6 33.5 35.1 35.6L27.7 39.9Q25.8 41 24.6 42.7Q23.5 44.4 23.5 46.2Q23.5 48 24.6 49.1Q25.8 50.2 27.7 50.2Q29.3 50.2 30.4 49.2Q31.4 48.3 32.5 46L33.6 43.6Q35 40.4 37.1 38.9Q39.2 37.5 42 37.5Q43.3 37.5 45 37.7Q46.6 37.9 48 38.1Q49.4 38.3 50 38.3Q50.5 38.3 50.8 38.2Q51.2 38 51.2 37.4Q51.2 37.1 50.8 36.3Q50.5 35.5 49.7 34.2Q48.2 31.8 47.5 29.9Q46.8 28 46.8 26.5Q46.8 24.6 47.8 22.6Q48.8 20.5 50.3 19.1Q51.8 17.8 53.3 17.8Q54.2 17.8 54.6 18.3Q55.1 18.9 55.1 20.2Q55.1 21.5 54.8 22.4Q54.4 23.4 54.4 24.6Q54.4 27 56.4 30.1ZM50.4 46Q53.4 46 55.5 43.9Q57.6 41.8 57.6 38.9Q57.6 37.4 57 35.9Q56.4 34.4 54.6 31.7Q53.2 29.4 52.6 27.9Q52 26.3 52 24.9Q52 24.4 52.1 23.6Q52.2 22.9 52.4 22.2Q52.6 21.4 52.9 20.7Q51.7 21.4 50.8 22.4Q50 23.4 49.6 24.5Q49.2 25.6 49.2 26.6Q49.2 28 49.8 29.5Q50.4 31 51.6 32.9Q52.9 35 53.2 35.8Q53.6 36.6 53.6 37.7Q53.6 39.1 52.5 39.9Q51.5 40.8 50.2 40.8Q48.6 40.8 46.3 40.4Q43.9 39.9 42 39.9Q39.5 39.9 38.1 41.3Q36.7 42.6 35.4 45.4L34.6 47.3Q33.3 50.1 31.6 51.4Q29.9 52.6 27.7 52.6Q24.7 52.6 22.9 50.8Q21 49 21 46.3Q21 43.8 22.4 41.5Q23.9 39.3 26.4 37.8L33.7 33.6Q36.6 31.8 38 29.8Q39.4 27.7 39.4 24.8Q39.4 24.2 39.3 23.5Q39.3 22.8 39.2 22.3Q38.4 22.3 37.2 22.6Q35.9 22.8 34.7 23.1Q33.5 23.4 32.9 23.8Q32.2 25.2 30.4 26.6Q28.6 28 25.4 29.9Q21.7 32.1 19.2 34.5Q16.8 36.8 15.6 39.5Q14.3 42.1 14.3 45.1Q14.3 48.8 16 51.8Q17.6 54.9 20.3 56.7Q23 58.5 26.3 58.5Q28 57.5 29.4 57.1Q30.9 56.6 32.5 56.6Q33 56.6 33.6 56.7Q34.2 56.7 34.9 56.9Q36.7 56.9 37.9 55.3Q39.1 53.7 39.8 50.5Q40.4 47.6 41.3 46.6Q42.2 45.6 44 45.6Q45.6 45.6 47.4 45.8Q49.2 46 50.4 46Z" /></symbol></svg>
+<header class="site-head">
+<a class="mark" href="/" aria-label="Home"><svg class="dragon" aria-hidden="true"><use href="#dragon"/></svg></a>
+<button id="theme" class="theme-btn" type="button"><span class="sw" aria-hidden="true"></span><span class="lbl">Blueshift</span></button>
+</header>
+<main>
+<article>
+<header class="post-head"><h1>Catharsis</h1></header>
+<style>
+article .cx-lede{font-size:1.32em;line-height:1.38;font-weight:600;margin:1.4rem 0 1.2rem}
+article .cx-nav{font-variant-caps:all-small-caps;letter-spacing:.07em;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:.55rem 0;margin:2rem 0 0;text-align:center}
+article .cx-nav a{white-space:nowrap}
+article .cx-play{background:var(--paper-2);padding:.9rem 1.2rem .3rem;margin:1.6rem 0;border-left:3px solid var(--fire)}
+article .cx-play p{margin:0 0 .5rem;font-variant-caps:all-small-caps;letter-spacing:.08em;color:var(--muted)}
+article h2{margin-top:3.6rem;padding-top:1.5rem;border-top:1px solid var(--rule);font-variant-caps:all-small-caps;letter-spacing:.09em;font-size:1.5em;color:var(--fire)}
+article h4{font-style:italic;font-weight:400;font-size:1.08em}
+</style>
+<p class="note">(This is a work in progress. It is a first draft, written in December 2026, and it has not been playtested yet. Expect it to change.)</p>
+<p class="cx-lede">Catharsis is a game about proving what you believe by what you pay for it.</p>
+<p>Nobody writes down what their character believes. Saying it costs nothing, so it proves nothing. You find out what a character believes at the table, by watching what they will pay for, and the game gives you four ways to pay.</p>
+<ul>
+<li><strong>With your future.</strong> Artha is the game’s one currency. You stake it for extra dice, and it is also the only thing that improves your character. Staked Artha is spent when you win, so every victory you buy comes out of who your character might have become.</li>
+<li><strong>With your body and mind.</strong> Pushing on means taking harm, and harm takes dice from every roll after it. You can always choose to roll anyway.</li>
+<li><strong>With the world.</strong> Resting clears your harm and lets you grow, and every rest moves the GM’s Ominous Forces a step closer to what they want.</li>
+<li><strong>With the character.</strong> A priest’s faith slowly takes them over. A wizard’s failed spell turns on them. And when death comes, you can choose to go out in a blaze of glory.</li>
+</ul>
+<p>Losing is what pays you back. Artha is only ever earned by failing, and failing while hurt earns more. A character who fights for something, loses, and fights for it again is growing the whole time.</p>
+<p>That is where the name comes from. Play builds pressure: the harm you are carrying, the Artha you have been saving, a threat that keeps getting closer. Then a roll comes that you decide is worth all of it. Catharsis is the release when that roll lands, whichever way it goes, and the whole table has seen what your character was willing to pay.</p>
+<p>In form it is a pick-up-and-play fantasy game with pools of six-sided dice, four stats and a 50-word character story. It takes its gambling and its narrative authority from The Pool and its depth from Burning Wheel, and its closest existing relative is Lady Blackbird.</p>
+<p>Rules marked <em>(proposed)</em> are ideas I have not settled on.</p>
+<div class="cx-play">
+<p>To play</p>
+<ul>
+<li><a href="/catharsis/character-sheet.html">A character sheet</a> that walks you through making a character, with harm tracks on the edges for paper clips.</li>
+<li><a href="/catharsis/ready-made-characters.html">Four ready-made characters</a>: a fighter, a thief, a wizard and a priest.</li>
+<li><a data-preview="/catharsis-spells/" data-title="Spells and prayers" href="/catharsis-spells/">Spells and prayers</a>, with the backlash table.</li>
+<li><a data-preview="/catharsis-foes/" data-title="Foes" href="/catharsis-foes/">Foes</a>, from giant rats to a dragon.</li>
+<li><a data-preview="/catharsis-example/" data-title="An example of play" href="/catharsis-example/">An example of play</a>: three rolls, start to finish.</li>
+<li><a data-preview="/catharsis-vessel/" data-title="Vessel: a sample transmission" href="/catharsis-vessel/">Vessel</a>, a sample setting built with the session zero rules.</li>
+</ul>
+</div>
+<p class="cx-nav"><a href="#how-to-play">How to play</a> · <a href="#your-character">Your character</a> · <a href="#adventuring">Adventuring</a> · <a href="#running-the-game">Running the game</a> · <a href="#session-zero">Session zero</a> · <a href="#optional-rules">Optional rules</a> · <a href="#notes">Notes</a></p>
+<h2 id="how-to-play">How to play</h2>
+<h3 id="tests">Tests</h3>
+<ol>
+<li>Say what your character does. The GM calls a test only if failure would have a real consequence.</li>
+<li>The GM names a stat and a difficulty. Difficulty 3 is the common one.</li>
+<li>Build your pool: dice equal to the stat, plus the rating of one skill if it applies. Only one skill applies to a roll.</li>
+<li>Set aside one die for each step of harm on that stat’s track. If that leaves you no dice, you can still push through on staked Artha alone.</li>
+<li>Stake any Artha you already hold, for one extra die each.</li>
+<li>Roll. Each 4, 5 or 6 is a success. Meet the difficulty and you pass.</li>
+</ol>
+<p><strong>On a success</strong> you get what you wanted and you narrate the outcome. Any Artha you staked is spent.</p>
+<p><strong>On a failure</strong> you keep the Artha you staked and gain 1 more, plus 1 for each die you set aside for harm. The GM narrates, and picks one consequence:</p>
+<ul>
+<li>a twist in the story;</li>
+<li>a step of harm;</li>
+<li>foreshadowing an Ominous Force, or advancing an Imminent Peril.</li>
+</ul>
+<p>A test is a coin flip when the pool is twice the difficulty minus one: 5 dice at difficulty 3, 7 at 4, 9 at 5.</p>
+<h4 id="roll-everything">Roll everything</h4>
+<p>You always roll your full stat and any skill that applies. Staking is the only optional part of a pool.</p>
+<h4 id="advantage-and-disadvantage">Advantage and disadvantage</h4>
+<p>These depend on context, and the GM says when they apply. Armour, a better weapon, higher ground and surprise are all advantages when they matter and nothing when they do not. Each advantage you have adds 1 die to your pool. Each disadvantage adds 1 to the difficulty, or in a versus test to the number you have to beat.</p>
+<h4 id="monologue-of-victory">Monologue of victory</h4>
+<p>Whoever wins a test narrates how it turns out. The narration delivers what the test was about and no more; it cannot settle things that were not at stake.</p>
+<h4 id="let-it-ride">Let it ride</h4>
+<p>A result stands. Once a test is rolled, nobody rolls again for the same thing until the situation has really changed. A failed test cannot be retried, and a passed test does not have to be passed again in the next room.</p>
+<h3 id="versus-tests">Versus tests</h3>
+<p>When two characters act against each other, both roll. Whoever has more successes wins and narrates, including when both are players. The GM’s foes work differently: they have a number and never roll. See Combat and Foes. Where the degree of success matters, it is the <strong>margin</strong>: how many more successes the winner had.</p>
+<ul>
+<li><strong>Ties go to the defender.</strong> The GM can always escalate the situation on a tie instead.</li>
+<li><strong>Artha works as in any test.</strong> The winner’s staked Artha is spent; the loser keeps theirs and gains for the failure.</li>
+</ul>
+<h3 id="harm-and-rest">Harm and rest</h3>
+<p>There are two tracks. Physical harm penalises Might and Deft. Mental harm penalises Will and Wits.</p>
+<p>A track has as many steps as the higher of its two stats. Each step costs 1 die on rolls with those stats. You are taken out when harm would go past the end of the track.</p>
+<p>The steps are only numbered. Say what each one is when it happens: a cracked rib, a shaken nerve. If your table wants names, a ladder such as Hurt, Wounded and Maimed, or Shaken, Rattled and Broken, works well.</p>
+<p><strong>Taken out.</strong> You are out of the scene, not dead, unless death was stated as the stakes beforehand. <em>(Proposed)</em> You return at the start of the next scene with that track still full.</p>
+<p><strong>Facing death.</strong> When your character is taken out and death is on the line, choose one:</p>
+<ul>
+<li><strong>Blaze of glory.</strong> Your character will die at the end of the scene. Before then you get one guaranteed success at a single great action of your choosing, and you narrate it.</li>
+<li><strong>Stay down.</strong> Your character lives and returns after the scene, with something permanent they will have to live with. <em>(Proposed)</em> It is a scar: one step of harm on that track that never clears. It costs a die like any harm, and pays Artha like any harm.</li>
+<li><strong>Roll the dice.</strong> Roll one die. On 1, 2 or 3 your character dies. On 4, 5 or 6 they live, and return as if they had only been taken out.</li>
+</ul>
+<p><strong>Personal refresh.</strong> When you fulfil your refresh condition in play, clear one step of harm from either track. This works once per session.</p>
+<p><strong>Refreshment scenes.</strong> When your character spends time with another person over the course of a day, in a scene that deals with the harm, clear that whole track. A rest is also the only time you can spend Artha to advance, and it advances every Ominous Force.</p>
+<h3 id="artha">Artha</h3>
+<p><strong>Earning.</strong> Artha comes from failed tests: 1 for the failure, plus 1 for each die set aside for harm.</p>
+<p><strong>Staking.</strong> One Artha adds one die to a roll. It is spent if you succeed and returned if you fail.</p>
+<p><strong>Helping.</strong> Give another player one die from your own Artha. The outcome of the roll affects you both. <em>(Proposed)</em> The die follows the roll: spent on a success, returned on a failure.</p>
+<p><strong>Advancing.</strong> Artha is also what you improve your character with, and only during a rest. See Advancing.</p>
+<h2 id="your-character">Your character</h2>
+<h3 id="making-a-character">Making a character</h3>
+<p><strong>Stats.</strong> There are four, on a grid of physical or mental against forceful or careful. Assign 4, 3, 3 and 2. Stats cap at 10, like skills.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Physical</th>
+<th>Mental</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Forceful</td>
+<td>Might</td>
+<td>Will</td>
+</tr>
+<tr>
+<td>Careful</td>
+<td>Deft</td>
+<td>Wits</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Story.</strong> Write a character story of about 50 words. Underline words and phrases in it; these become your <strong>skills and traits</strong>: the things your character can do and the things your character is. They work the same way, and the rules below say <em>skill</em> for both.</p>
+<p><strong>Ratings.</strong> Each skill has a rating that adds dice to a stat. You start with 15 Artha to buy ratings: a skill costs 1 Artha at +1, 3 in total at +2 and 6 in total at +3. Whatever you do not spend is your starting Artha. Skills cap at +10.</p>
+<p><strong>Refresh condition.</strong> Write one line drawn from your story, such as “when you put someone powerful in their place”. Doing it in play clears a step of harm.</p>
+<p><strong>Session zero.</strong> If your group builds the setting together first, your story must mention at least two of the cards, and you also make one connection: a person your character knows who can do favours. See Session zero.</p>
+<p>There are no written beliefs, instincts or classes. A fighter, thief, wizard or priest is simply a character whose story says so.</p>
+<h3 id="advancing">Advancing</h3>
+<p>You can only spend Artha on advancement during a refreshment scene. There is no tracking of tests; spend on whatever you like.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Advance</th>
+<th>Cost in Artha</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raise a skill one step</td>
+<td>the new rating</td>
+</tr>
+<tr>
+<td>Raise a stat one step</td>
+<td>the new rating squared (16 for a 4, 25 for a 5)</td>
+</tr>
+<tr>
+<td>Buy a new skill at +1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Buy a new spell</td>
+<td>the spell’s difficulty</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The story grows.</strong> At the end of every session, add up to 15 words to your character’s story, as in The Pool. You may underline words in what you add. A new skill has no rating until you buy it at a rest.</p>
+<h2 id="adventuring">Adventuring</h2>
+<h3 id="combat">Combat</h3>
+<p>Play goes round the table like a board game. Each player takes a turn and does one thing. Foes take no turns of their own: on your turn the GM says what the foe is doing to you, and your roll settles both sides.</p>
+<p>A foe does not roll. It has a <strong>number</strong>, and you roll against that.</p>
+<ul>
+<li><strong>Beat the number</strong> and you deal harm equal to how many successes you got over it.</li>
+<li><strong>Match the number</strong> and the foe holds. Nothing lands on either side.</li>
+<li><strong>Fall short</strong> and you take harm equal to how far short you fell, if the foe can reach you.</li>
+</ul>
+<p><strong>Out of reach.</strong> If you attack from where the foe cannot get at you, with a bow from a wall or a spell from across the room, falling short is only a miss. The GM picks a twist in place of the harm: it closes the distance, it finds cover, you are down to your last arrow.</p>
+<p><strong>When a foe comes at you</strong> and you do something other than fight back, such as dodging, running or shielding a friend, it is an ordinary test against the foe’s number. Fall short and you take the shortfall as harm.</p>
+<p><strong>Area effects.</strong> Make one roll and compare it against the number of each foe caught in the area. Each one you beat takes harm equal to your successes over its number.</p>
+<p><strong>Fight length comes from harm tracks.</strong> A minion drops to one hit. A foe with a three-step track takes two or three good exchanges.</p>
+<p><strong>Two players against each other</strong> both roll, as in any versus test, and the loser takes the margin as harm.</p>
+<p>Artha is paid as in any test, on every failed roll, so sessions with a lot of fighting pay more.</p>
+<p><em>(Proposed)</em> A fight not worth playing out is a single test for each player. Doing something other than fighting, such as picking a lock mid-battle, is an ordinary test, and failing it can mean harm from whoever was free to hit you.</p>
+<h3 id="gear">Gear</h3>
+<p>Gear has no numbers. You have what your story says you have, and it matters through the fiction and through advantage and disadvantage.</p>
+<ul>
+<li><strong>Armour and shields</strong> are an advantage when something is trying to hurt your body and they would help. They are a disadvantage when you need to move quietly or freely.</li>
+<li><strong>Weapons</strong> are an advantage when yours suits the moment better than what you face: a spear against a knife, a bow at range, a dagger in a grapple.</li>
+<li><em>(Proposed)</em> <strong>Magic items are skills</strong>, with a rating, bought and raised at rest like any other skill.</li>
+</ul>
+<h3 id="magic">Magic</h3>
+<p>Rolls for Faith and Sorcery are <strong>open-ended</strong>: every 6 counts as a success and is rolled again, and keeps going while it shows 6. This is worth about a fifth more successes on average, with a long tail.</p>
+<p>The two kinds of magic are paid for differently. A wizard gambles every time they cast, because a spell that fails turns on them. A priest pays later, with the character.</p>
+<p>Folk magic is an ordinary skill with ordinary dice and no cost.</p>
+<h4 id="faith">Faith</h4>
+<p>Faith is a trait naming what you believe in. If you use the optional Passions rule, only humans have it.</p>
+<ul>
+<li><strong>Praying.</strong> Speak the prayer, then test Will plus Faith against a difficulty set by the size of what you ask for. On a success you narrate the miracle, within what was asked.</li>
+<li><strong>Failed prayers</strong> are failures like any other. The GM’s harm is doubt, on the mental track.</li>
+<li><strong>Healing.</strong> The difficulty is the number of steps of harm on the track being healed. A success clears one step, plus one more for each success over the difficulty.</li>
+</ul>
+<p><strong>The price of Faith.</strong> As Faith climbs, the character slowly stops being their own.</p>
+<ul>
+<li>Faith is never bought with Artha after character creation. It rises by one each time a prayer succeeds against a difficulty higher than the Faith rating.</li>
+<li>The character gains a visible sign at +4, +6 and +8, chosen by the player: stigmata, a voice that is not theirs. The GM can use any sign as a twist.</li>
+<li>At +10 the character is lost to the divine. They perform one last miracle and leave play.</li>
+</ul>
+<h4 id="sorcery">Sorcery</h4>
+<p>Sorcery is a skill, rolled with Wits.</p>
+<ul>
+<li><strong>Casting.</strong> Test Wits plus Sorcery against the spell’s difficulty.</li>
+<li><strong>Backlash.</strong> When a casting fails, roll one die and add the spell’s difficulty. On a total of 6 or more the spell turns on you: take mental harm equal to the spell’s difficulty, and read the result from the table below. On 5 or less it only fizzles. This takes the place of the GM’s choice of consequence. You still gain Artha for the failure.</li>
+<li><strong>Spells are named.</strong> A wizard buys a new one at rest for Artha equal to its difficulty. A new wizard starts with as many spells as their Sorcery rating. Spells can come from the spell list, or a player can build their own.</li>
+<li><strong>Spells against foes.</strong> Make one casting roll and compare it against each target’s number, as in combat. <em>(Proposed)</em> The roll must also meet the spell’s own difficulty, or the casting fails.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Total</th>
+<th>The spell…</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 or less</td>
+<td>Fizzles. Nothing else happens, and you take no harm.</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Goes astray and hits the wrong target.</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Comes out far bigger than you meant.</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Works, and will not stop.</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Does the opposite of what you asked.</td>
+</tr>
+<tr>
+<td>10 or more</td>
+<td>Is answered. Something else noticed, and replies.</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Building a spell</strong> <em>(proposed)</em></p>
+<p>Players can write their own spells. Every spell is built the same way: start from what it does, then add for how much it covers and how long it lasts. The total is its difficulty.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>What the spell does</th>
+<th>Start at</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Minor.</strong> A light, a sound, a spark, a message, a small push. Nothing a candle, a shout or a hand could not do.</td>
+<td>1</td>
+</tr>
+<tr>
+<td><strong>Subtle.</strong> Reveal what is hidden, deceive the senses, or give someone an advantage or a disadvantage.</td>
+<td>2</td>
+</tr>
+<tr>
+<td><strong>Forceful.</strong> Harm, hold, shield, break, open, or move something heavy.</td>
+<td>3</td>
+</tr>
+<tr>
+<td><strong>Unnatural.</strong> Do what cannot be done: vanish, fly, change shape, speak with the dead.</td>
+<td>4</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>It covers</th>
+<th>Add</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>One person or thing, or yourself</td>
+<td>0</td>
+</tr>
+<tr>
+<td>A handful of people, or something the size of a cart</td>
+<td>1</td>
+</tr>
+<tr>
+<td>Everyone in a room</td>
+<td>2</td>
+</tr>
+<tr>
+<td>A battlefield or a building</td>
+<td>3</td>
+</tr>
+</tbody>
+</table></div>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>It lasts</th>
+<th>Add</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A moment, or until the scene ends</td>
+<td>0</td>
+</tr>
+<tr>
+<td>Until your next rest</td>
+<td>1</td>
+</tr>
+<tr>
+<td>For good</td>
+<td>2</td>
+</tr>
+</tbody>
+</table></div>
+<p>Add 1 more if the target is somewhere you cannot see.</p>
+<p>Flame Lance is forceful and strikes one target, so it is difficulty 3. Fireball is forceful and fills a room, so it is 5. Give the spell a name, agree its difficulty with the GM, and buy it at a rest like any other.</p>
+<p><em>(Proposed)</em> A wizard can also try something they have not learned: build it on the spot and add 2 to the difficulty.</p>
+<p>A spell that works costs nothing, and a small spell that fails usually just fizzles, so small spells are close to free and large ones are a real gamble. A starting wizard with 7 dice suffers backlash on about one difficulty 3 casting in nine, and on more than half of difficulty 5 castings. Fighters and thieves get no special rules; backlash is what balances magic.</p>
+<h2 id="running-the-game">Running the game</h2>
+<h3 id="setting-difficulty">Setting difficulty</h3>
+<p>One ladder serves ordinary tests, spells and miracles. The examples are <em>(proposed)</em>.</p>
+<p>Failure is where Artha comes from, so a table that rarely fails rarely grows. When a test matters, aim for a difficulty the character will fail about half the time without staking: roughly half the dice they are rolling, rounded up.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Difficulty</th>
+<th>Ordinary test</th>
+<th>Spell or miracle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Simple, with a little risk</td>
+<td>A spark, a light, a whispered blessing</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Easy for someone trained</td>
+<td>A boon on one task; a small trick</td>
+</tr>
+<tr>
+<td>3</td>
+<td>A real challenge; the common test</td>
+<td>Hurt or heal one person; a clear sign</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Hard</td>
+<td>Aid an ally; hold one foe fast; affect a small group</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Very hard</td>
+<td>A minor miracle: light in darkness, a spell broken, a room filled with fire</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Heroic</td>
+<td>Consecrate a place; change a battlefield with a wall of stone</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Legendary</td>
+<td>Intercession: be plucked out of certain death; level a tower</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Beyond mortal</td>
+<td>A miracle: part a sea, destroy a fleet</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="foes">Foes</h3>
+<p>A foe is a number and a harm track. The GM never rolls for one.</p>
+<ul>
+<li><strong>The number</strong> is the difficulty of anything done against the foe, and of resisting anything it does to you. It does not change as the foe is hurt.</li>
+<li><strong>The harm track</strong> is how much it can take. A foe is out when harm would go past the end of its track.</li>
+<li><strong>Minions</strong> have a one-step track, and go down as soon as you match their number. Anything tougher has to be beaten.</li>
+<li><strong>Outnumbering.</strong> Each extra foe on one character raises the number by 1 for that character.</li>
+<li><strong>One thing it does.</strong> Give each kind of foe a single trick the players have to deal with.</li>
+</ul>
+<p>A foe fits on one line: “Ogre, 4, five steps, a shield is no help against it.” There is a starting list of foes, from giant rats to a dragon, on <a data-preview="/catharsis-foes/" data-title="Foes" href="/catharsis-foes/">its own page</a>.</p>
+<h3 id="ominous-forces">Ominous Forces</h3>
+<p>Ominous Forces are the GM’s side of the game, and the reason not to rest all the time. They are taken from Chasing Adventure.</p>
+<p><strong>Making one.</strong> An Ominous Force is a long-term threat to something the characters care about. Write:</p>
+<ul>
+<li>a title;</li>
+<li>the <strong>Culmination</strong>, the terrible thing that finally happens;</li>
+<li>the <strong>Advancement</strong>, the situations that lead there in order, each with a number from 1 (quick and obvious) to 4 (takes ages and is very unlikely) for how many advances it takes to move on to the next;</li>
+<li>the notable characters involved, and the questions it raises.</li>
+</ul>
+<p>Start with one or two, and aim to have the party juggling several.</p>
+<p><strong>What advances them.</strong></p>
+<ul>
+<li>When anyone takes a refreshment scene, every Force that has not been thwarted advances by one. This happens once per day of rest, however many characters rest.</li>
+<li>When a character is taken out, one Force of the GM’s choice advances by one.</li>
+</ul>
+<p><strong>Foreshadowing.</strong> On a failure, the GM’s twist can be to show a Force’s effects in the scene.</p>
+<p><strong>Imminent Perils.</strong> A Peril is a short Force that plays out within about a session. The GM can advance a Peril directly as the consequence of a failure.</p>
+<p><strong>Thwarted Forces.</strong> If the party’s actions make the next stages impossible, the GM either rewrites the later stages before the next session or drops the Force.</p>
+<h2 id="session-zero">Session zero</h2>
+<p>A way for the whole table, GM included, to build the setting and the situation together before making characters. It is inspired by Technoir’s transmissions: a set of independent elements that get linked up on the fly.</p>
+<p>This is a first draft and has not been tried at a table. Allow about 90 minutes, including characters.</p>
+<h3 id="what-you-need">What you need</h3>
+<p>A stack of index cards and a pen each. Every element goes on its own card. Location cards go on the table as the <strong>map</strong>. All the other cards form the <strong>deck</strong>.</p>
+<h3 id="1-the-pitch-5-minutes">1. The pitch (5 minutes)</h3>
+<p>Agree one sentence about where this is and what kind of story it will be: “a drowned river-city under a failing duke”.</p>
+<h3 id="2-five-rounds-of-cards-40-minutes">2. Five rounds of cards (40 minutes)</h3>
+<p>Go round the table once for each kind of card. Everyone, GM included, writes one card each round and reads it out.</p>
+<p>Every card has a <strong>name</strong>, <strong>one line</strong>, and a <strong>trouble</strong>: what it wants, or what is wrong with it.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Round</th>
+<th>Card</th>
+<th>The trouble answers</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Location</td>
+<td>What is wrong with this place?</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Faction</td>
+<td>What does it want, and who is it leaning on to get it?</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Event</td>
+<td>What just happened, or is about to, and who does it hurt?</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Object</td>
+<td>Who wants it, and who has it now?</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Threat</td>
+<td>What gets worse if nobody deals with it?</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The map.</strong> Sketch your location on its card as well as naming it. Lay the location cards on the table where they sit relative to each other: the harbour below the old town, the abbey a day upriver. The table is now the map, and it stays out for the whole campaign.</p>
+<p><strong>The linking rule.</strong> From round 2 on, your card must mention a card somebody else wrote. This is what turns a pile of ideas into a setting.</p>
+<h3 id="3-characters-25-minutes">3. Characters (25 minutes)</h3>
+<p>Write your 50-word story as usual, with one addition: it must mention at least two cards. Skills and traits can come straight from them, such as “sworn to the Lamplighters”.</p>
+<h3 id="4-connections-10-minutes">4. Connections (10 minutes)</h3>
+<p>Each player makes one person their character knows. The GM makes one too: someone the whole party knows, such as a patron or a go-between. A connection card has:</p>
+<ul>
+<li>a name and what they do;</li>
+<li>which card they are tied to;</li>
+<li>one word for how they feel about you: loyal, fond, wary, guilty, resentful;</li>
+<li>two <strong>favours</strong> they can do;</li>
+<li>one thing they <strong>want</strong> from you.</li>
+</ul>
+<h4 id="favours">Favours</h4>
+<p>Pick two for each connection.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Favour</th>
+<th>What you get</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Shelter</td>
+<td>A safe place for a refreshment scene, even where nowhere else is safe.</td>
+</tr>
+<tr>
+<td>Mend</td>
+<td>One step of harm cleared without a rest.</td>
+</tr>
+<tr>
+<td>Lend</td>
+<td>Gear for the job, until your next rest: armour, a boat, a tool, a magic item.</td>
+</tr>
+<tr>
+<td>Tell</td>
+<td>A true answer to one question about any card.</td>
+</tr>
+<tr>
+<td>Introduce</td>
+<td>A meeting with the person or faction on another card.</td>
+</tr>
+<tr>
+<td>Teach</td>
+<td>The right to buy one skill or spell at your next rest that you could not otherwise justify.</td>
+</tr>
+<tr>
+<td>Vouch</td>
+<td>An advantage with one faction for a scene.</td>
+</tr>
+<tr>
+<td>Hide</td>
+<td>You, someone else, or an object kept out of sight for a while.</td>
+</tr>
+</tbody>
+</table></div>
+<h4 id="asking-a-favour">Asking a favour</h4>
+<ol>
+<li>You get it. There is no roll.</li>
+<li><strong>They get drawn in.</strong> The GM draws a card from the deck, puts it on the map with your connection’s card, and says how your connection is now mixed up with it.</li>
+<li><strong>You owe them.</strong> Mark their card. While it is marked they will not do you another favour until you have done what they want, or something as good.</li>
+</ol>
+<p>Asking for more than a favour is an ordinary test, and it can go badly. A connection can also be one of your traits (“<strong>owed by Sergeant Brakk</strong> +2”), which adds dice when you lean on them.</p>
+<h4 id="a-favour-before-play">A favour before play</h4>
+<p>During session zero, each player may take one favour before the story starts: borrowed mail, a spell taught, a rumour. If you do, your connection’s card goes onto the map at the start, and in step 5 the group links it to one of the three opening cards. You begin with something useful and with a friend who is already in trouble.</p>
+<h3 id="5-the-situation-10-minutes">5. The situation (10 minutes)</h3>
+<ol>
+<li>Shuffle the deck and deal three cards face up.</li>
+<li>As a group, place each one on the map, on or beside the location where it is right now.</li>
+<li>Say in one sentence each how the first links to the second, the second to the third, and the third to the first.</li>
+<li>Those three links are what is happening right now. Play starts there.</li>
+<li>Each player says which of the three their character cannot walk away from, and why.</li>
+</ol>
+<h3 id="6-after-the-session-ominous-forces">6. After the session: Ominous Forces</h3>
+<p>The GM takes the Threat cards and writes one or two Ominous Forces. A threat’s trouble becomes the Culmination. The stages are built from other cards: which faction moves, which location falls, which object changes hands.</p>
+<h3 id="during-play">During play</h3>
+<p>Draw a card from the deck and tie it in whenever:</p>
+<ul>
+<li>a player asks a connection for a favour;</li>
+<li>a failed test needs a twist and nothing obvious comes to mind;</li>
+<li>a scene needs a new face or place.</li>
+</ul>
+<p>Say how it connects to what is already on the table, and put it on the map where it turns up. Over a campaign the map fills with factions, objects and people, and shows at a glance where the trouble is.</p>
+<p>New locations get a new card, sketched and placed by whoever introduces them.</p>
+<p>There is a worked example: <a data-preview="/catharsis-vessel/" data-title="Vessel: a sample transmission" href="/catharsis-vessel/">Vessel, a sample transmission</a>.</p>
+<h2 id="optional-rules">Optional rules</h2>
+<h3 id="shade-shifting">Shade shifting</h3>
+<p>An optional rule for longer campaigns. It gives a character who has been played for many sessions somewhere further to go.</p>
+<p>Dice have a shade that sets which faces succeed: black 4–6, gray 3–6, white 2–6. Everything starts black. A shifted stat or skill keeps its rating and gets better dice.</p>
+<ul>
+<li>Shade belongs to the stat or the skill, so a roll can mix shades. Use a different dice colour for each.</li>
+<li>Staked Artha dice take the shade of what they are added to. <em>(Proposed)</em> When a roll mixes shades, they take the shade of the skill if one is used, and otherwise the stat.</li>
+<li>A stat or a skill can be shifted at any rating, from the start of play.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Black</th>
+<th>Gray</th>
+<th>White</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Raise a skill one step</td>
+<td>new rating</td>
+<td>2 × new rating</td>
+<td>3 × new rating</td>
+</tr>
+<tr>
+<td>Shift a skill to this shade</td>
+<td>—</td>
+<td>3 × current rating</td>
+<td>5 × current rating</td>
+</tr>
+<tr>
+<td>Raise a stat one step</td>
+<td>new rating squared</td>
+<td>2 × new rating squared</td>
+<td>3 × new rating squared</td>
+</tr>
+<tr>
+<td>Shift a stat to this shade</td>
+<td>—</td>
+<td>3 × current rating squared</td>
+<td>5 × current rating squared</td>
+</tr>
+</tbody>
+</table></div>
+<p>A skill at +3 shifts to gray for 9 Artha, and a stat of 4 for 48. Shifting early gets you better dice sooner, and makes every later step cost double.</p>
+<h3 id="passions">Passions</h3>
+<p>An optional rule that makes each people of the world play differently. Everything in it is <em>(proposed)</em>.</p>
+<p>A passion is a trait that belongs to a people, and it works the way Faith does:</p>
+<ul>
+<li>A character starts with their people’s passion at +1, free. Humans may start with Faith or with none.</li>
+<li>It can be rolled like any trait when the character acts from it, and those rolls are open-ended.</li>
+<li>It is never bought with Artha. It rises by one when its trigger happens in play, at most once a session.</li>
+<li>The character gains a visible sign at +4, +6 and +8, and is lost at +10.</li>
+</ul>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>People</th>
+<th>Passion</th>
+<th>Roll it to</th>
+<th>It rises when</th>
+<th>At +10</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Humans</td>
+<td>Faith</td>
+<td>Pray</td>
+<td>A prayer succeeds against a difficulty higher than your Faith</td>
+<td>You are lost to the divine</td>
+</tr>
+<tr>
+<td>Elves</td>
+<td>Grief</td>
+<td>Endure pain and sorrow, and sing the old songs</td>
+<td>Something you love is lost or ruined, and you could not prevent it</td>
+<td>You fade, or sail west</td>
+</tr>
+<tr>
+<td>Dwarves</td>
+<td>Greed</td>
+<td>Make, appraise, bargain, and refuse to let go</td>
+<td>You take or keep wealth at someone else’s cost</td>
+<td>You wall yourself up with your hoard</td>
+</tr>
+<tr>
+<td>Orcs</td>
+<td>Hatred</td>
+<td>Hurt, frighten, and endure out of spite</td>
+<td>You are harmed or humbled, and repay it in blood</td>
+<td>It consumes you, and you turn on your own</td>
+</tr>
+<tr>
+<td>Halflings</td>
+<td>Longing</td>
+<td>Find or make comfort anywhere: food, shelter, cheer, a place to go unnoticed</td>
+<td>You go without, for the sake of the road, or see home threatened</td>
+<td>You go home and do not leave again</td>
+</tr>
+<tr>
+<td>The fae</td>
+<td>Oath</td>
+<td>Bargain, and hold anyone to their word</td>
+<td>You swear an oath or strike a bargain to get what you want</td>
+<td>You are bound by what you have sworn, and it claims you</td>
+</tr>
+</tbody>
+</table></div>
+<p>Faith belongs to humans alone. Its rules are in the Magic section.</p>
+<p><strong>Spell-songs.</strong> An elf does not cast; an elf sings. A song is built and bought like a spell, and rolled with Will plus Grief. Songs do not backlash. A song that fails instead costs the singer a step of mental harm.</p>
+<h3 id="corruption">Corruption</h3>
+<p>An optional rule for sorcerers of any people. Everything in it is <em>(proposed)</em>.</p>
+<p>Corruption is a passion that starts at nothing and that nobody is born with.</p>
+<ul>
+<li><strong>It rises when you choose it.</strong> Whenever a spell backlashes, you may take 1 Corruption in place of the harm.</li>
+<li><strong>It makes you stronger.</strong> When you cast, you may roll your Corruption in place of your Wits.</li>
+<li><strong>It shows.</strong> You gain a visible sign at +4, +6 and +8: a shadow that moves wrongly, a voice under your own.</li>
+<li><strong>It ends you.</strong> At +10 the character belongs to whatever answered, and becomes the GM’s.</li>
+</ul>
+<h2 id="notes">Notes</h2>
+<h3 id="the-artha-economy">The Artha economy</h3>
+<p>These figures come from a simulation, not from play. It assumed a starting character, about 10 tests in a session, 2 Artha staked on a third of rolls, and one rest at the end.</p>
+<div class="table-wrap"><table>
+<thead>
+<tr>
+<th>Difficulties the GM sets</th>
+<th>Tests failed</th>
+<th>Artha held at the rest, on average</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mostly 2</td>
+<td>28%</td>
+<td>2</td>
+</tr>
+<tr>
+<td>Mostly 3</td>
+<td>43%</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3 and 4</td>
+<td>64%</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>The average hides a wide spread. At mostly difficulty 3, about a third of sessions end with 0 or 1 Artha and about one in eight with 12 or more. Characters who get hurt and keep rolling earn the most.</li>
+<li>A player who never stakes keeps about 8. A session with only six tests leaves about 3.</li>
+<li>Prices rise with rating while income does not, so later steps take longer. A stat step costs 16 to reach 4, 25 to reach 5, and up to 100 to reach 10.</li>
+</ul>
+<h3 id="influences">Influences</h3>
+<ul>
+<li><strong>The Pool</strong> by James V. West: the character story, staking dice, and the monologue of victory.</li>
+<li><strong>Burning Wheel</strong> by Luke Crane: Artha, Let It Ride, advantage and disadvantage, shade shifting, Faith and its prayers, the emotional attributes behind the optional Passions, and from its Art Magic the idea that players build their own spells.</li>
+<li><strong>Lady Blackbird</strong> by John Harper: staked dice lost on success and kept on failure, and refreshment scenes.</li>
+<li><strong>Chasing Adventure</strong> by Spencer Moore: Ominous Forces and Imminent Perils.</li>
+<li><strong>The Resistance system</strong> from Rowan, Rook and Decard: personal refresh conditions.</li>
+<li><strong>Technoir</strong> by Jeremy Keller: transmissions, connections and favours, and the three-element opening, which session zero is built on.</li>
+</ul>
+</article>
+</main>
+
+<footer class="site-foot">
+<span>Drake Morrison</span>
+<a href="/feed.xml">feed</a>
+<a href="https://github.com/DrakeMorrison/personalsite">source</a>
+</footer>
+<script>(() => {
+if (!matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+const links = document.querySelectorAll("main a[data-preview]");
+if (!links.length) return;
+let pop = null, cur = null, showT = 0, hideT = 0;
+const el = (tag, cls, text) => {
+const e = document.createElement(tag);
+if (cls) e.className = cls;
+if (text) e.textContent = text;
+return e;
+};
+function build(a) {
+const p = el("div", "popup");
+p.setAttribute("role", "dialog");
+const f = el("iframe");
+// same-origin so we can hide the archive banner; still no scripts, forms, or navigation
+f.setAttribute("sandbox", "allow-same-origin");
+f.title = "Preview of " + (a.dataset.title || a.href);
+f.addEventListener("load", () => {
+try {
+const b = f.contentDocument.getElementById("drakemorrison-archive-banner");
+if (b) b.remove();
+// the preview can't run scripts, so hand it the current theme
+const t = document.documentElement.dataset.theme;
+if (t) f.contentDocument.documentElement.dataset.theme = t;
+} catch (e) {}
+});
+f.src = a.dataset.preview;
+p.appendChild(f);
+p.addEventListener("mouseenter", () => clearTimeout(hideT));
+p.addEventListener("mouseleave", scheduleHide);
+return p;
+}
+function place(a) {
+const r = a.getBoundingClientRect();
+const w = pop.offsetWidth, h = pop.offsetHeight, gap = 8, pad = 12;
+const x = Math.max(pad, Math.min(r.left, innerWidth - w - pad));
+const fitsBelow = innerHeight - r.bottom >= h + gap + pad;
+const fitsAbove = r.top >= h + gap + pad;
+const y = fitsBelow || !fitsAbove ? r.bottom + gap : r.top - gap - h;
+pop.style.left = x + scrollX + "px";
+pop.style.top = y + scrollY + "px";
+}
+function show(a) {
+if (cur === a) return;
+hide();
+pop = build(a);
+cur = a;
+document.body.appendChild(pop);
+place(a); // reads layout, so the fade-in below starts from opacity 0
+pop.classList.add("on");
+}
+function hide() {
+clearTimeout(showT);
+clearTimeout(hideT);
+if (pop) pop.remove();
+pop = cur = null;
+}
+function scheduleHide() {
+clearTimeout(hideT);
+hideT = setTimeout(hide, 250);
+}
+for (const a of links) {
+a.addEventListener("mouseenter", () => {
+clearTimeout(hideT);
+clearTimeout(showT);
+showT = setTimeout(() => show(a), 350);
+});
+a.addEventListener("mouseleave", () => {
+clearTimeout(showT);
+scheduleHide();
+});
+}
+addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+addEventListener("resize", () => { if (cur) place(cur); });
+})();</script>
+<script>(() => {
+const root = document.documentElement, btn = document.getElementById("theme");
+if (!btn) return;
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const current = () => root.dataset.theme === "dark" ? "dark" : "light";
+const tell = (name, detail) => dispatchEvent(new CustomEvent(name, { detail }));
+const ease = p => 1 - Math.pow(1 - p, 2.2);
+function label() {
+const dark = current() === "dark";
+btn.querySelector(".lbl").textContent = dark ? "Redshift" : "Blueshift";
+btn.setAttribute("aria-label", dark ? "Switch to the light (redshift) theme" : "Switch to the dark (blueshift) theme");
+}
+function apply(to) {
+if (to === "dark") root.dataset.theme = "dark"; else delete root.dataset.theme;
+try { localStorage.setItem("theme", to); } catch (e) {}
+label();
+tell("themechange", { theme: to });
+}
+function origin() {
+const own = window.themeOrigin && window.themeOrigin();
+if (own) return own;
+const el = document.querySelector("[data-theme-origin]") || document.querySelector(".site-head .dragon") || btn;
+const r = el.getBoundingClientRect(), at = (el.dataset.themeOrigin || "0.5,0.5").split(",").map(Number);
+return [r.left + r.width * at[0], r.top + r.height * at[1]];
+}
+btn.addEventListener("click", () => {
+const to = current() === "dark" ? "light" : "dark";
+if (reduced || !document.startViewTransition) { apply(to); return; }
+tell("themewillchange", { theme: to });
+const [ox, oy] = origin(), R = Math.max(ox, innerWidth - ox) + Math.max(oy, innerHeight - oy) + 8, dur = 820;
+root.classList.add("theming"); // scopes the view-transition styles to this switch (style.css)
+const vt = document.startViewTransition(() => apply(to));
+vt.finished.finally(() => root.classList.remove("theming"));
+vt.ready.then(() => {
+const frames = [];
+for (let k = 0; k <= 16; k++) {
+const r = R * ease(k / 16);
+frames.push({ clipPath: `polygon(${ox}px ${oy - r}px, ${ox + r}px ${oy}px, ${ox}px ${oy + r}px, ${ox - r}px ${oy}px)` });
+}
+root.animate(frames, { duration: dur, easing: "linear", fill: "both", pseudoElement: "::view-transition-new(root)" });
+tell("themewave", { ox, oy, R, dur });
+}).catch(() => {});
+});
+label();
+})();
+(() => {
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+const el = document.createElement("div");
+el.className = "doppler";
+el.setAttribute("aria-hidden", "true");
+document.body.appendChild(el);
+const FULL = 2.2; // px per ms of scrolling that gives the full shift
+let lastY = scrollY, lastT = performance.now(), level = 0, target = 0, raf = 0;
+function tick(now) {
+if (now - lastT > 90) target = 0; // scrolling has stopped
+level += (target - level) * (target > level ? 0.35 : 0.09);
+if (level < 0.01 && target === 0) { level = 0; el.classList.remove("on"); raf = 0; return; }
+el.style.opacity = (level * 0.9).toFixed(3);
+el.classList.add("on");
+raf = requestAnimationFrame(tick);
+}
+addEventListener("scroll", () => {
+const now = performance.now(), dy = scrollY - lastY, dt = Math.max(8, now - lastT);
+lastY = scrollY; lastT = now;
+if (!dy) return;
+target = Math.min(1, Math.abs(dy) / dt / FULL);
+el.classList.toggle("up", dy < 0);
+if (!raf) raf = requestAnimationFrame(tick);
+}, { passive: true });
+})();</script>
+</body>
+</html>

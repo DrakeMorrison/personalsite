@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Character sheet · Catharsis</title>
+<meta name="description" content="Character sheet for Catharsis, a work-in-progress tabletop roleplaying game.">
+<style>
+@font-face{font-family:"EB Garamond";font-weight:400;font-style:normal;src:url(/fonts/EBGaramond-Regular.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:400;font-style:italic;src:url(/fonts/EBGaramond-Italic.woff2) format("woff2")}
+@font-face{font-family:"EB Garamond";font-weight:600;font-style:normal;src:url(/fonts/EBGaramond-SemiBold.woff2) format("woff2")}
+@page{size:letter;margin:0}
+*{box-sizing:border-box}
+:root{--ink:#0f1115;--muted:#5a606b;--rule:#b9bdc7;--soft:#eceef3;--fire:#c4122f}
+html{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{margin:0;background:#dfe1e7;color:var(--ink);font-family:"EB Garamond",Georgia,serif;font-size:10.5pt;line-height:1.25}
+.bar{max-width:215.9mm;margin:6mm auto 0;padding:0 2mm;font-size:12pt;color:var(--muted)}
+.bar a{color:var(--fire)}
+.page{width:215.9mm;height:279.4mm;margin:6mm auto;background:#fff;position:relative;overflow:hidden;break-after:page;box-shadow:0 1mm 4mm rgba(0,0,0,.18)}
+@media print{body{background:#fff}.bar{display:none}.page{margin:0;box-shadow:none}}
+
+.head{position:absolute;left:12mm;right:12mm;top:8mm;height:17mm;display:flex;align-items:flex-end;gap:6mm;border-bottom:.5mm solid var(--ink);padding-bottom:1.5mm}
+.mark{font-weight:600;font-size:21pt;letter-spacing:.14em;text-transform:uppercase;line-height:1}
+.mark small{display:block;font-weight:400;font-size:8.5pt;letter-spacing:.2em;color:var(--muted);margin-top:1mm}
+.field{flex:1;display:flex;align-items:flex-end;gap:2mm;font-size:8.5pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.field .line{flex:1;border-bottom:.25mm solid var(--ink);min-height:8mm;font-size:17pt;letter-spacing:0;text-transform:none;color:var(--ink);font-style:italic;line-height:1;padding:0 1mm .6mm}
+.field.small{flex:.55}
+
+/* harm tracks: one on each long edge, a paper clip marks the current step */
+.strip{position:absolute;top:29mm;width:29mm}
+.strip.l{left:4.5mm}.strip.r{right:4.5mm;text-align:right}
+.strip h2{margin:0;font-size:9pt;letter-spacing:.16em;text-transform:uppercase;font-weight:600;line-height:1.1}
+.strip .of{font-size:9pt;font-style:italic;color:var(--muted);margin-bottom:1mm}
+.slot{height:19.4mm;border-top:.25mm solid var(--rule);padding-top:1mm;position:relative;display:flex;gap:1.6mm;align-items:flex-start}
+.strip.r .slot{flex-direction:row-reverse}
+.slot .n{font-weight:600;font-size:17pt;line-height:1;color:var(--fire);min-width:5mm}
+.slot .nm{font-size:10pt;font-weight:600;line-height:1.05}
+.slot .pen{font-size:9.5pt;font-style:italic;color:var(--muted);line-height:1.1;padding-top:1.6mm}
+.slot .clip{position:absolute;bottom:1.6mm;height:8mm;width:27mm;border:.3mm dashed var(--rule);font-size:7pt;letter-spacing:.14em;text-transform:uppercase;color:var(--rule);display:flex;align-items:center;padding:0 2mm}
+.strip.l .clip{left:0;border-left:0;border-radius:0 4.25mm 4.25mm 0;justify-content:flex-start}
+.strip.r .clip{right:0;border-right:0;border-radius:4.25mm 0 0 4.25mm;justify-content:flex-end}
+.slot.off{color:var(--rule)}
+.slot.off .n,.slot.off .pen{color:var(--rule)}
+.slot.off .pen{text-decoration:line-through}
+.slot.off .clip{background:repeating-linear-gradient(135deg,transparent 0 1.2mm,var(--soft) 1.2mm 1.6mm)}
+.slot.out .n{font-size:13pt;letter-spacing:.08em;text-transform:uppercase;color:var(--ink)}
+
+.main{position:absolute;left:38mm;right:38mm;top:28.5mm;bottom:9mm;display:flex;flex-direction:column;gap:2.5mm}
+.sec h3{margin:0 0 .8mm;font-size:10pt;letter-spacing:.14em;text-transform:uppercase;font-weight:600;display:flex;align-items:center;gap:2mm}
+.num{display:inline-flex;width:5.2mm;height:5.2mm;border-radius:50%;background:var(--fire);color:#fff;font-size:9pt;align-items:center;justify-content:center;letter-spacing:0;flex:none}
+.hint{font-style:italic;color:var(--muted);font-size:9pt;line-height:1.2;margin:0 0 1mm}
+.story{height:43.2mm;background:repeating-linear-gradient(to bottom,transparent 0 7mm,var(--rule) 7mm 7.2mm);font-size:12.5pt;line-height:7.2mm;font-style:italic;padding:0 .5mm}
+.story u{text-decoration-thickness:.35mm;text-underline-offset:.8mm;font-weight:600;font-style:normal}
+.row{display:flex;gap:5mm}
+.stats{border-collapse:collapse}
+.stats th{font-weight:400;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding:0 1.5mm 1mm}
+.stats th.side{text-align:right;padding:0 2mm 0 0}
+.stats td{border:.25mm solid var(--ink);width:25mm;height:12.5mm;position:relative;padding:1mm 1.5mm;vertical-align:top;font-weight:600;font-size:11.5pt}
+.stats td b{position:absolute;right:1.5mm;bottom:.6mm;font-size:20pt;font-weight:400;font-style:italic;line-height:1}
+.artha{flex:1;border:.5mm solid var(--ink);padding:1.5mm 2.5mm;display:flex;flex-direction:column}
+.artha .t{font-size:10pt;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--fire)}
+.artha .v{flex:1;font-size:26pt;font-style:italic;display:flex;align-items:center;justify-content:center}
+.words{width:100%;border-collapse:collapse}
+.words th{font-weight:400;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);text-align:left;padding:0 0 .5mm}
+.words td{border-bottom:.25mm solid var(--rule);height:6.4mm;font-size:12pt;font-style:italic;padding:0 1mm;vertical-align:bottom}
+.words td.r{width:15mm;border:.25mm solid var(--ink);text-align:center;font-style:normal;font-weight:600}
+.words td.gap.wide{width:6mm}
+.words td.gap{width:3mm;border:0}
+.fill{border-bottom:.25mm solid var(--rule);min-height:6.4mm;font-size:12pt;font-style:italic;padding:0 1mm;display:flex;align-items:flex-end;gap:2mm}
+.fill .lab{font-style:normal;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);white-space:nowrap;padding-bottom:.5mm}
+.boxes{display:flex;align-items:center;gap:1.6mm;font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.box{width:6mm;height:6mm;border:.3mm solid var(--ink);display:inline-block}
+.box.no{border-style:dotted;border-color:var(--rule)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 5mm}
+.two.c .fill{font-size:10.5pt}
+.foot{position:absolute;left:38mm;right:38mm;bottom:3.5mm;font-size:7.5pt;letter-spacing:.12em;text-transform:uppercase;color:var(--rule);text-align:center}
+
+/* reference page */
+.ref{position:absolute;left:14mm;right:14mm;top:29mm;bottom:10mm;columns:2;column-gap:9mm;font-size:10.4pt;line-height:1.25}
+.ref h3{margin:0 0 1mm;font-size:10.5pt;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--fire)}
+.ref section{break-inside:avoid;margin-bottom:3.4mm}
+.ref p{margin:0 0 1.2mm}
+.ref ol,.ref ul{margin:0 0 1.2mm;padding-left:5mm}
+.ref li{margin-bottom:.5mm}
+.ref table{border-collapse:collapse;width:100%;font-size:10pt}
+.ref td,.ref th{border-bottom:.2mm solid var(--rule);padding:.6mm 1mm;text-align:left;font-weight:400}
+.ref th{font-size:8pt;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+</style></head><body>
+<p class="bar">Print on US Letter at 100% scale with no margins. Slide a paper clip onto each long edge to track harm. <a href="/catharsis/">Back to the rules.</a></p>
+<div class="page">
+<div class="head"><div class="mark">Catharsis<small>Character sheet</small></div>
+<div class="field"><span>Name</span><span class="line"></span></div>
+<div class="field small"><span>Player</span><span class="line"></span></div></div>
+<div class="strip l"><h2>Physical harm</h2><div class="of">Might and Deft</div><div class="slot"><div class="n">0</div><div><div class="nm"></div><div class="pen">no penalty</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">1</div><div><div class="nm"></div><div class="pen">−1 die</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">2</div><div><div class="nm"></div><div class="pen">−2 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">3</div><div><div class="nm"></div><div class="pen">−3 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">4</div><div><div class="nm"></div><div class="pen">−4 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">5</div><div><div class="nm"></div><div class="pen">−5 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">6</div><div><div class="nm"></div><div class="pen">−6 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">7</div><div><div class="nm"></div><div class="pen">−7 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">8</div><div><div class="nm"></div><div class="pen">−8 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">9</div><div><div class="nm"></div><div class="pen">−9 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">10</div><div><div class="nm"></div><div class="pen">−10 dice</div></div><div class="clip">clip</div></div><div class="slot out"><div class="n">Out</div><div><div class="pen">of the scene</div></div><div class="clip">clip</div></div></div>
+<div class="strip r"><h2>Mental harm</h2><div class="of">Will and Wits</div><div class="slot"><div class="n">0</div><div><div class="nm"></div><div class="pen">no penalty</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">1</div><div><div class="nm"></div><div class="pen">−1 die</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">2</div><div><div class="nm"></div><div class="pen">−2 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">3</div><div><div class="nm"></div><div class="pen">−3 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">4</div><div><div class="nm"></div><div class="pen">−4 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">5</div><div><div class="nm"></div><div class="pen">−5 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">6</div><div><div class="nm"></div><div class="pen">−6 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">7</div><div><div class="nm"></div><div class="pen">−7 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">8</div><div><div class="nm"></div><div class="pen">−8 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">9</div><div><div class="nm"></div><div class="pen">−9 dice</div></div><div class="clip">clip</div></div><div class="slot"><div class="n">10</div><div><div class="nm"></div><div class="pen">−10 dice</div></div><div class="clip">clip</div></div><div class="slot out"><div class="n">Out</div><div><div class="pen">of the scene</div></div><div class="clip">clip</div></div></div>
+<div class="main">
+<div class="sec"><h3><span class="num">1</span>Your story</h3>
+<p class="hint">About 50 words: who you are, what you did, what you want. Underline what matters. Add 15 words each session.</p>
+<div class="story"></div></div>
+
+<div class="sec"><h3><span class="num">2</span>Stats</h3>
+<p class="hint">Assign 4, 3, 3 and 2. Cross out the harm steps past the higher stat of each pair, then clip each edge at 0.</p>
+<div class="row"><table class="stats">
+<tr><th></th><th>Physical</th><th>Mental</th></tr>
+<tr><th class="side">Forceful</th><td>Might</td><td>Will</td></tr>
+<tr><th class="side">Careful</th><td>Deft</td><td>Wits</td></tr></table>
+<div class="artha"><div class="t">Artha</div><div class="v"></div>
+<div class="hint" style="margin:0">Earn it by failing. Stake it for extra dice. Spend it at rest. Pencil, or a pile of dice in a second colour.</div></div></div></div>
+
+<div class="sec"><h3><span class="num">3</span>Skills and traits</h3>
+<p class="hint">The words you underlined. Spend 15 Artha on ratings: +1 costs 1, +2 costs 3 in all, +3 costs 6 in all. Keep the rest.</p>
+<table class="words"><tr><th>Skill or trait</th><th></th><th>Rating</th><th></th><th>Skill or trait</th><th></th><th>Rating</th></tr><tr><td></td><td class="gap"></td><td class="r"></td><td class="gap wide"></td><td></td><td class="gap"></td><td class="r"></td></tr><tr><td></td><td class="gap"></td><td class="r"></td><td class="gap wide"></td><td></td><td class="gap"></td><td class="r"></td></tr><tr><td></td><td class="gap"></td><td class="r"></td><td class="gap wide"></td><td></td><td class="gap"></td><td class="r"></td></tr><tr><td></td><td class="gap"></td><td class="r"></td><td class="gap wide"></td><td></td><td class="gap"></td><td class="r"></td></tr><tr><td></td><td class="gap"></td><td class="r"></td><td class="gap wide"></td><td></td><td class="gap"></td><td class="r"></td></tr></table></div>
+
+<div class="sec"><h3><span class="num">4</span>Refresh</h3>
+<p class="hint">One line from your story. Doing it in play clears one step of harm, once per session.</p>
+<div class="fill"><span class="lab">When I</span></div></div>
+
+<div class="sec"><h3><span class="num">5</span>Gear</h3>
+<p class="hint">What you carry. Gear has no numbers: armour and the right weapon are an advantage when they help.</p>
+<div class="fill"></div></div>
+
+<div class="sec"><h3><span class="num">6</span>Magic, if you have any</h3>
+<p class="hint">List spells and prayers with their difficulty. A failed spell may backlash: one die plus its difficulty, 6 or more.</p>
+<div class="two"><div class="fill"></div><div class="fill"></div><div class="fill"></div><div class="fill"></div></div></div>
+
+<div class="sec"><h3><span class="num">7</span>Someone you know</h3>
+<p class="hint">Your connection. Asking a favour gets it done, and draws them into the trouble.</p>
+<div class="two c"><div class="fill"><span class="lab">Name</span></div><div class="fill"><span class="lab">Tied to</span></div>
+<div class="fill"><span class="lab">Favours</span></div><div class="fill"><span class="lab">Wants</span></div></div></div>
+</div>
+<div class="foot">drakemorrison.net/catharsis · work in progress</div>
+</div><div class="page">
+<div class="head"><div class="mark">Catharsis<small>How to play</small></div>
+<div class="field" style="justify-content:flex-end;text-transform:none;letter-spacing:0;font-style:italic;font-size:11pt">Failing pays you. Succeeding costs you.</div></div>
+<div class="ref">
+<section><h3>Rolling a test</h3>
+<ol><li>Say what your character does. You only roll if failing would matter.</li>
+<li>The GM names a stat and a difficulty. 3 is the usual one.</li>
+<li>Take dice equal to the stat. Add the rating of one skill or trait if it applies.</li>
+<li>Set aside one die for each step of harm on that stat's track.</li>
+<li>Stake any Artha you hold: one extra die each.</li>
+<li>Roll. Each 4, 5 or 6 is a success. Match the difficulty to pass.</li></ol></section>
+
+<section><h3>If you succeed</h3>
+<p>You get what you wanted, and you narrate how it turns out. The Artha you staked is spent.</p></section>
+
+<section><h3>If you fail</h3>
+<p>You keep the Artha you staked and gain 1 more, plus 1 for each die you set aside for harm. The GM narrates, and picks a twist in the story or a step of harm.</p>
+<p>A result stands. Nobody rolls again for the same thing until the situation changes.</p></section>
+
+<section><h3>Advantage and disadvantage</h3>
+<p>Each advantage adds a die. Each disadvantage adds 1 to the difficulty. Armour, a better weapon and higher ground are advantages when they matter. The GM says when.</p></section>
+
+<section><h3>Fighting</h3>
+<p>Play goes round the table. On your turn you do one thing.</p>
+<p>A foe has a number and does not roll. Beat the number to deal harm equal to your extra successes. Match it and nothing lands. Fall short and you take the shortfall, if it can reach you.</p>
+<p>Against another player, both roll and the higher count wins. Ties go to the defender.</p></section>
+
+<section><h3>Harm</h3>
+<p>Physical harm costs dice on Might and Deft. Mental harm costs dice on Will and Wits. Move your paper clip one slot for each step. Your track is as long as the higher of its two stats. Past the end of it, you are out of the scene.</p>
+<p>If harm leaves you no dice, you can still roll on staked Artha alone.</p></section>
+
+<section><h3>Facing death</h3>
+<p>Taken out with death on the line? Choose one.</p>
+<ul><li><b>Blaze of glory:</b> you die at the end of the scene, after one guaranteed success at a great action.</li>
+<li><b>Stay down:</b> you live, with something permanent to carry.</li>
+<li><b>Roll the dice:</b> one die. 1–3 you die, 4–6 you live.</li></ul></section>
+
+<section><h3>Getting better</h3>
+<ul><li><b>Your refresh:</b> do it to clear one step, once per session.</li>
+<li><b>A rest:</b> spend a day with someone, in a scene that deals with the harm, and clear that whole track.</li>
+<li>Resting is the only time you can spend Artha to advance. It also moves every Ominous Force one step closer.</li>
+<li><b>After every session:</b> add up to 15 words to your story.</li></ul></section>
+
+<section><h3>What Artha buys at rest</h3>
+<table><tr><th>Advance</th><th>Cost</th></tr>
+<tr><td>Raise a skill or trait one step</td><td>the new rating</td></tr>
+<tr><td>A new skill or trait at +1</td><td>1</td></tr>
+<tr><td>Raise a stat one step</td><td>the new rating squared</td></tr>
+<tr><td>A new spell</td><td>its difficulty</td></tr></table>
+</section>
+
+<section><h3>Helping</h3>
+<p>Give another player one die from your own Artha. Whatever happens, happens to you both.</p></section>
+
+<section><h3>Magic</h3>
+<p>Faith and Sorcery dice are open-ended: a 6 is a success and is rolled again.</p>
+<p><b>Sorcery</b> is Wits plus Sorcery, against the spell's difficulty. If it fails, roll one die and add the difficulty. Under 6 it fizzles. On 6 or more, take mental harm equal to the difficulty: 6 wrong target, 7 far too big, 8 will not stop, 9 the opposite, 10 or more something answers.</p>
+<p><b>Faith</b> is Will plus Faith, against the size of what you ask. It rises by one when a prayer succeeds at a difficulty above your Faith. Signs appear at +4, +6 and +8. At +10 your character is lost to the divine.</p></section>
+
+<section><h3>How hard is it?</h3>
+<table><tr><th>Difficulty</th><th>Means</th></tr>
+<tr><td>1</td><td>Simple, with a little risk</td></tr>
+<tr><td>2</td><td>Easy for someone trained</td></tr>
+<tr><td>3</td><td>A real challenge</td></tr>
+<tr><td>4</td><td>Hard</td></tr>
+<tr><td>5</td><td>Very hard; a minor miracle</td></tr>
+<tr><td>6</td><td>Heroic</td></tr>
+<tr><td>8</td><td>Legendary</td></tr>
+<tr><td>10</td><td>Beyond mortal</td></tr></table></section>
+</div>
+<div class="foot" style="left:14mm;right:14mm">drakemorrison.net/catharsis · work in progress</div>
+</div>
+</body></html>
