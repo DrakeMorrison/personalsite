@@ -4,7 +4,7 @@ description: "A starting list of monsters and opponents for Catharsis."
 updated: 2026-12-26
 ---
 
-(Part of [Catharsis](/catharsis/), a roleplaying game in progress. This is a first draft and has not been playtested.)
+(Part of [Catharsis](/catharsis/), a roleplaying game in progress. This is a first draft and has not been playtested. Most of the drafted text is LLM-written.)
 
 A starting set of foes for a fantasy adventure. The numbers are first guesses and have not been tested in play.
 

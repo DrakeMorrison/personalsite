@@ -4,7 +4,7 @@ description: "Three rolls of Catharsis played through, start to finish."
 updated: 2026-12-26
 ---
 
-(Part of [Catharsis](/catharsis/), a roleplaying game in progress. This is a first draft and has not been playtested.)
+(Part of [Catharsis](/catharsis/), a roleplaying game in progress. This is a first draft and has not been playtested. Most of the drafted text is LLM-written.)
 
 Hesta the fighter and Nim the thief, two of the ready-made characters, have come to Greywater Barracks at night. The regiment's paymaster is locked in the cellar and they mean to get him out. Hesta starts with 2 Artha and Nim with none.
 

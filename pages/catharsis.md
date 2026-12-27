@@ -14,7 +14,7 @@ article h2{margin-top:3.6rem;padding-top:1.5rem;border-top:1px solid var(--rule)
 article h4{font-style:italic;font-weight:400;font-size:1.08em}
 </style>
 
-(This is a work in progress. It is a first draft, written in December 2026, and it has not been playtested yet. Expect it to change.)
+(This is a work in progress. It is a first draft, written in December 2026, and it has not been playtested yet. Most of the drafted text is LLM-written. Expect it to change.)
 
 Catharsis is a game about proving what you believe by what you pay for it.
 {: .cx-lede}

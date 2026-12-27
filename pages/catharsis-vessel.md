@@ -4,7 +4,7 @@ description: "A sample setting for Catharsis, built with its session zero rules:
 updated: 2026-12-26
 ---
 
-(This is a work in progress. It is a first draft, written in December 2026, and it has not been playtested yet. Expect it to change.)
+(This is a work in progress. It is a first draft, written in December 2026, and it has not been playtested yet. Most of the drafted text is LLM-written. Expect it to change.)
 
 This is what a finished [session zero for Catharsis](/catharsis/) might look like: a GM and four players, thirty cards. The four [ready-made characters](/catharsis/ready-made-characters.html) were written to live here.
 

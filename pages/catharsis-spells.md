@@ -4,7 +4,7 @@ description: "The spell list, common prayers and backlash table for Catharsis."
 updated: 2026-12-26
 ---
 
-(Part of [Catharsis](/catharsis/), a roleplaying game in progress. This is a first draft and has not been playtested.)
+(Part of [Catharsis](/catharsis/), a roleplaying game in progress. This is a first draft and has not been playtested. Most of the drafted text is LLM-written.)
 
 ## How casting works
 
