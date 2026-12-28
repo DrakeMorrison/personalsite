@@ -199,7 +199,7 @@ Folk magic is an ordinary skill with ordinary dice and no cost.
 
 ### Faith
 
-Faith is a trait naming what you believe in. If you use the optional Passions rule, only humans have it.
+Faith is a trait naming what you believe in.
 
 - **Praying.** Speak the prayer, then test Will plus Faith against a difficulty set by the size of what you ask for. On a success you narrate the miracle, within what was asked.
 - **Failed prayers** are failures like any other. The GM's harm is doubt, on the mental track.
@@ -436,35 +436,11 @@ Dice have a shade that sets which faces succeed: black 4–6, gray 3–6, white 
 
 A skill at +3 shifts to gray for 9 Artha, and a stat of 4 for 48. Shifting early gets you better dice sooner, and makes every later step cost double.
 
-## Passions
-
-An optional rule that makes each people of the world play differently. Everything in it is *(proposed)*.
-
-A passion is a trait that belongs to a people, and it works the way Faith does:
-
-- A character starts with their people's passion at +1, free. Humans may start with Faith or with none.
-- It can be rolled like any trait when the character acts from it, and those rolls are open-ended.
-- It is never bought with Artha. It rises by one when its trigger happens in play, at most once a session.
-- The character gains a visible sign at +4, +6 and +8, and is lost at +10.
-
-| People | Passion | Roll it to | It rises when | At +10 |
-|---|---|---|---|---|
-| Humans | Faith | Pray | A prayer succeeds against a difficulty higher than your Faith | You are lost to the divine |
-| Elves | Grief | Endure pain and sorrow, and sing the old songs | Something you love is lost or ruined, and you could not prevent it | You fade, or sail west |
-| Dwarves | Greed | Make, appraise, bargain, and refuse to let go | You take or keep wealth at someone else's cost | You wall yourself up with your hoard |
-| Orcs | Hatred | Hurt, frighten, and endure out of spite | You are harmed or humbled, and repay it in blood | It consumes you, and you turn on your own |
-| Halflings | Longing | Find or make comfort anywhere: food, shelter, cheer, a place to go unnoticed | You go without, for the sake of the road, or see home threatened | You go home and do not leave again |
-| The fae | Oath | Bargain, and hold anyone to their word | You swear an oath or strike a bargain to get what you want | You are bound by what you have sworn, and it claims you |
-
-Faith belongs to humans alone. Its rules are in the Magic section.
-
-**Spell-songs.** An elf does not cast; an elf sings. A song is built and bought like a spell, and rolled with Will plus Grief. Songs do not backlash. A song that fails instead costs the singer a step of mental harm.
-
 ## Corruption
 
 An optional rule for sorcerers of any people. Everything in it is *(proposed)*.
 
-Corruption is a passion that starts at nothing and that nobody is born with.
+Corruption is a trait that starts at nothing. Like Faith, it is never bought with Artha.
 
 - **It rises when you choose it.** Whenever a spell backlashes, you may take 1 Corruption in place of the harm.
 - **It makes you stronger.** When you cast, you may roll your Corruption in place of your Wits.
@@ -490,7 +466,7 @@ These figures come from a simulation, not from play. It assumed a starting chara
 ## Influences
 
 - **The Pool** by James V. West: the character story, staking dice, and the monologue of victory.
-- **Burning Wheel** by Luke Crane: Artha, Let It Ride, advantage and disadvantage, shade shifting, Faith and its prayers, the emotional attributes behind the optional Passions, and from its Art Magic the idea that players build their own spells.
+- **Burning Wheel** by Luke Crane: Artha, Let It Ride, advantage and disadvantage, shade shifting, Faith and its prayers, and from its Art Magic the idea that players build their own spells.
 - **Lady Blackbird** by John Harper: staked dice lost on success and kept on failure, and refreshment scenes.
 - **Chasing Adventure** by Spencer Moore: Ominous Forces and Imminent Perils.
 - **The Resistance system** from Rowan, Rook and Decard: personal refresh conditions.
